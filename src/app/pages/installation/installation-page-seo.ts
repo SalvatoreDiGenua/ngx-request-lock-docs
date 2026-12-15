@@ -1,22 +1,18 @@
 import { RouteSeoData } from '../../core/services/seo-router-service';
 
+const description =
+  'Configure provideRequestLock() in Angular 22 or add the interceptor to your existing HttpClient setup. Test your first button and check the safety timeouts.';
+
 export const INSTALLATION_PAGE_SEO: RouteSeoData = {
-  title: 'Install ngx-request-lock in Angular 22+ | Setup guide',
-  description:
-    'Install ngx-request-lock for Angular 22+. Register provideRequestLock, attach HttpContext to an HTTP call, and disable a button with ngxRequestLock.',
-  ogTitle: 'Install ngx-request-lock in Angular 22+ | Setup guide',
-  ogDescription:
-    'Install the package, register its functional interceptor and connect a button to an Angular HttpClient request.',
-  twitterTitle: 'Install ngx-request-lock in Angular 22+ | Setup guide',
-  twitterDescription:
-    'Install the package, register its functional interceptor and connect a button to an Angular HttpClient request.',
+  title: 'Install ngx-request-lock in Angular 22 | Setup guide',
+  description,
   structuredData: [
     {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'Install ngx-request-lock in Angular 22+',
-      description:
-        'Install ngx-request-lock for Angular 22+. Register provideRequestLock, attach HttpContext to an HTTP call, and disable a button with ngxRequestLock.',
+      inLanguage: 'en',
+      headline: 'Install ngx-request-lock in Angular 22',
+      description,
       url: 'https://ngx-request-lock-docs.netlify.app/installation/',
       author: {
         '@type': 'Person',

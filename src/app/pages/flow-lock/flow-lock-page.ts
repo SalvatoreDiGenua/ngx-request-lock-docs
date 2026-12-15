@@ -12,16 +12,6 @@ import {
   createRequestLockContext,
 } from 'ngx-request-lock';
 
-/**
- * One shared \`requestId\` coordinates the whole flow, not just a single click.
- * Every element bound to the same id observes the same lock signal, so:
- *
- *   - both buttons stay disabled during the mutation,
- *   - they stay disabled while the automatic refresh (GET) is still in flight,
- *   - any other related action that reuses the id joins the same lock.
- *
- * The lock releases only when the entire flow settles.
- */
 @Component({
   selector: 'ngx-post-flow',
   imports: [RequestLockDirective],
@@ -41,15 +31,13 @@ import {
       type="button"
       (click)="reset()"
     >
-      Reset
+      Refresh
     </button>
   \`,
 })
 export class PostFlow {
   private readonly http = inject(HttpClient);
 
-  // The flow owns the id, not the button. Anything tagged with it joins
-  // the same reference-counted lock.
   protected readonly flowId = signal(crypto.randomUUID());
 
   protected save(): void {
@@ -59,8 +47,6 @@ export class PostFlow {
         context: createRequestLockContext(id),
       })
       .subscribe({
-        // Follow-up GET reuses the same id. The lock stays held until
-        // both the POST and the GET have settled.
         next: () => this.refresh(id),
       });
   }
@@ -76,26 +62,30 @@ export class PostFlow {
   }
 }`;
 
-const FORM_REFRESH_CODE = `@Component({
+const FORM_REFRESH_CODE = `import { HttpClient } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  RequestLockDirective,
+  RequestLockService,
+  createRequestLockContext,
+} from 'ngx-request-lock';
+
+@Component({
   selector: 'ngx-user-form',
   imports: [ReactiveFormsModule, RequestLockDirective],
   template: \`
     <form [formGroup]="form" (ngSubmit)="submit()">
-      <input formControlName="name" />
-      <input formControlName="email" type="email" />
+      <label>Name <input formControlName="name" /></label>
+      <label>Email <input formControlName="email" type="email" /></label>
 
-      <button
-        ngxRequestLock
-        [requestId]="flowId()"
-        type="submit"
-        [disabled]="form.invalid"
-      >
+      <button type="submit" [disabled]="form.invalid || pending()">
         Save
       </button>
 
       <button
         ngxRequestLock
-        [requestId]="flowId()"
+        [requestId]="flowId"
         type="button"
         (click)="refresh()"
       >
@@ -108,29 +98,27 @@ export class UserForm {
   private readonly http = inject(HttpClient);
   protected readonly form = inject(FormBuilder).nonNullable.group({
     name: [''],
-    email: [''],
+    email: ['', [Validators.required, Validators.email]],
   });
 
-  // The form, the submit, and the refresh all share one lock.
-  protected readonly flowId = signal(crypto.randomUUID());
+  protected readonly flowId = crypto.randomUUID();
+  protected readonly pending = inject(RequestLockService).isPending(this.flowId);
 
   protected submit(): void {
-    if (this.form.invalid) return;
-    const id = this.flowId();
+    if (this.form.invalid || this.pending()) return;
+    const id = this.flowId;
 
     this.http
       .post<{ id: number }>('/api/users', this.form.getRawValue(), {
         context: createRequestLockContext(id),
       })
       .subscribe({
-        // Automatic GET refresh reuses the flow id: the whole form stays
-        // locked until the refresh completes.
         next: (user) => this.load(id, user.id),
       });
   }
 
   protected refresh(): void {
-    this.load(this.flowId(), /* userId */ 1);
+    this.load(this.flowId, /* userId */ 1);
   }
 
   private load(id: string, userId: number): void {
@@ -142,20 +130,14 @@ export class UserForm {
   }
 }`;
 
-const IN_FLIGHT_CODE = `import { Component, computed, inject, signal } from '@angular/core';
+const IN_FLIGHT_CODE = `import { HttpClient } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
 import {
   RequestLockDirective,
   RequestLockService,
   createRequestLockContext,
 } from 'ngx-request-lock';
 
-/**
- * The shared \`requestId\` also drives a visual in-flight state at the panel
- * level. The buttons still lock through the directive, but the wrapper reads
- * \`RequestLockService.isPending(flowId)\` and dims the whole card, sets
- * \`aria-busy\`, and renders an overlay spinner while any request in the flow
- * is still pending.
- */
 @Component({
   selector: 'ngx-post-panel',
   imports: [RequestLockDirective],
@@ -167,7 +149,7 @@ import {
     >
       <button
         ngxRequestLock
-        [requestId]="flowId()"
+        [requestId]="flowId"
         type="button"
         (click)="load()"
       >
@@ -176,7 +158,7 @@ import {
 
       <button
         ngxRequestLock
-        [requestId]="flowId()"
+        [requestId]="flowId"
         type="button"
         (click)="destroy()"
       >
@@ -193,20 +175,13 @@ import {
 })
 export class PostPanel {
   private readonly http = inject(HttpClient);
-  private readonly lockService = inject(RequestLockService);
-
-  protected readonly flowId = signal(crypto.randomUUID());
-
-  // Panel-level pending state. Anything tagged with \`flowId\` counts,
-  // regardless of which button (or follow-up call) started it.
-  protected readonly isPending = computed(() =>
-    this.lockService.isPending(this.flowId())(),
-  );
+  protected readonly flowId = crypto.randomUUID();
+  protected readonly isPending = inject(RequestLockService).isPending(this.flowId);
 
   protected load(): void {
     this.http
       .get('/api/posts/1', {
-        context: createRequestLockContext(this.flowId()),
+        context: createRequestLockContext(this.flowId),
       })
       .subscribe();
   }
@@ -214,7 +189,7 @@ export class PostPanel {
   protected destroy(): void {
     this.http
       .delete('/api/posts/1', {
-        context: createRequestLockContext(this.flowId()),
+        context: createRequestLockContext(this.flowId),
       })
       .subscribe();
   }
@@ -247,7 +222,7 @@ export class PostPanel {
         <p [innerHTML]="t('shared.tipConfig')"></p>
       </ngx-callout>
 
-      <ngx-section-heading>
+      <ngx-section-heading anchor="shared-id">
         {{ t('flowLock.sharedFlow.title') }}
       </ngx-section-heading>
 
@@ -263,7 +238,7 @@ export class PostPanel {
       <ngx-code-example
         [code]="flowLockCode"
         language="typescript"
-        title="Shared requestId across a flow"
+        [title]="t('shared.code.flow')"
       />
 
       <section
@@ -284,7 +259,7 @@ export class PostPanel {
         [innerHTML]="t('flowLock.sharedFlow.bullets')"
       ></ul>
 
-      <ngx-section-heading level="h3">
+      <ngx-section-heading anchor="form-refresh" level="h3">
         {{ t('flowLock.formRefresh.title') }}
       </ngx-section-heading>
 
@@ -296,7 +271,7 @@ export class PostPanel {
       <ngx-code-example
         [code]="formRefreshCode"
         language="typescript"
-        title="Form: POST + automatic GET refresh"
+        [title]="t('shared.code.reload')"
       />
 
       <ngx-section-heading>
@@ -311,7 +286,7 @@ export class PostPanel {
       <ngx-code-example
         [code]="inFlightCode"
         language="typescript"
-        title="Panel-level visual in-flight state"
+        [title]="t('shared.code.panel')"
       />
 
       <section

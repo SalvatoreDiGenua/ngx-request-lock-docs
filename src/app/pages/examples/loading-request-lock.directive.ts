@@ -4,15 +4,7 @@ import { RequestLockDirective } from 'ngx-request-lock';
 /**
  * Docs-app-only example.
  *
- * Extends the library's `RequestLockDirective` and overrides `setBlockStatus`
- * to render a custom loading animation instead of the default `[disabled]`
- * attribute swap.
- *
- * While a request tagged with the directive's `requestId` is pending, the host
- * button:
- *   - stays interactive-blocked via `aria-disabled="true"` and `aria-busy="true"`;
- *   - gets a `ngx-lock-loading` class that consumers can style (e.g. a spinner);
- *   - shows a spinner glyph injected as a child element.
+ * Adds a spinner and aria-busy while preserving the native button lock.
  *
  * This directive lives in the docs app, not in the library, to demonstrate the
  * extension point without adding UI opinions to `ngx-request-lock` itself.
@@ -26,19 +18,18 @@ export class LoadingRequestLockDirective extends RequestLockDirective {
   private spinner: HTMLElement | null = null;
 
   protected override setBlockStatus(): void {
+    super.setBlockStatus();
     if (!this.button) {
       return;
     }
 
     if (this.isBlocked) {
-      this.localRenderer.setAttribute(this.button, 'aria-disabled', 'true');
       this.localRenderer.setAttribute(this.button, 'aria-busy', 'true');
       this.localRenderer.addClass(this.button, 'ngx-lock-loading');
       this.attachSpinner();
       return;
     }
 
-    this.localRenderer.removeAttribute(this.button, 'aria-disabled');
     this.localRenderer.removeAttribute(this.button, 'aria-busy');
     this.localRenderer.removeClass(this.button, 'ngx-lock-loading');
     this.detachSpinner();

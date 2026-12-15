@@ -3,5 +3,6 @@
  */
 export interface DemoStatus {
   readonly kind: 'idle' | 'ok' | 'error';
-  readonly text: string;
+  readonly key: string;
+  readonly id?: number;
 }

@@ -1,22 +1,35 @@
 # ngx-request-lock
 
-> Angular library that binds UI flows to HTTP request lifecycles. A shared `requestId` coordinates buttons, forms and panels across single or chained requests, unlocking them together when the flow settles, without manual `loading` flags. Requires Angular 22+, standalone APIs, functional HTTP interceptors and signals. MIT licensed.
+> ngx-request-lock is an Angular 22.x library that disables a button on click and tracks selected HttpClient requests by ID. The directive controls the button. The interceptor counts active calls, and RequestLockService exposes a signal for the loading state.
 
-## Docs
+## English documentation
 
-- [Home](https://ngx-request-lock-docs.netlify.app/): Overview, install command and entry points to the guides.
-- [Problem statement](https://ngx-request-lock-docs.netlify.app/problem/): Why unblocked UI causes duplicate HTTP requests and stale loading flags, and how a shared requestId fixes it.
-- [Architecture](https://ngx-request-lock-docs.netlify.app/architecture/): How the directive, HttpContext, interceptor and reference-counted signal service connect.
-- [Installation and setup](https://ngx-request-lock-docs.netlify.app/installation/): Add provideRequestLock() or register the interceptor manually.
-- [Directive usage](https://ngx-request-lock-docs.netlify.app/directive-usage/): Per-element patterns: basic, CRUD, pending state, custom directive.
-- [Flow lock examples](https://ngx-request-lock-docs.netlify.app/flow-lock/): One requestId coordinating a whole flow of chained requests.
+- [Angular buttons and HTTP requests](https://ngx-request-lock-docs.netlify.app/): Minimal example using the click event’s context.
+- [Prevent double submits](https://ngx-request-lock-docs.netlify.app/problem/): Loading flags, repeated clicks and the limits of client-side protection.
+- [HTTP interceptor and signals](https://ngx-request-lock-docs.netlify.app/architecture/): Compare the active request count for a POST with and without a follow-up GET.
+- [Install and configure](https://ngx-request-lock-docs.netlify.app/installation/): Angular peer dependencies, provideRequestLock(), manual registration and safety timers.
+- [Button examples](https://ngx-request-lock-docs.netlify.app/directive-usage/): Click handlers, forms, pending labels and custom spinners.
+- [Chained requests](https://ngx-request-lock-docs.netlify.app/flow-lock/): Share a requestId across buttons, a POST and a GET.
+
+## Documentazione in italiano
+
+- [Pulsanti e richieste HTTP in Angular](https://ngx-request-lock-docs.netlify.app/it/): Primo esempio con ngxRequestLock.
+- [Evitare il doppio invio](https://ngx-request-lock-docs.netlify.app/it/problem/): Quando basta un booleano e cosa gestire sul server.
+- [Interceptor e signal](https://ngx-request-lock-docs.netlify.app/it/architecture/): Dal clic su Salva allo sblocco del pulsante.
+- [Installazione](https://ngx-request-lock-docs.netlify.app/it/installation/): Configurare HttpClient e verificare i timeout.
+- [Esempi con i pulsanti](https://ngx-request-lock-docs.netlify.app/it/directive-usage/): Gestire il clic e mostrare il caricamento.
+- [Richieste concatenate](https://ngx-request-lock-docs.netlify.app/it/flow-lock/): Coordinare Salva e Ricarica con lo stesso ID.
+
+## Behavior
+
+- Use `event.context` or `createRequestLockContext(id)` to tag a request. The library keeps the ID in Angular’s HttpContext on the client.
+- `isPending(id)` returns a signal that is true while the active count is greater than zero. Completion, error and unsubscription each release the corresponding count.
+- After 10 seconds, the clicked button can unlock while a request is still active. The timer does not cancel requests or change the count.
+- Button locking cannot deduplicate HTTP requests already sent or replace server-side idempotency.
 
 ## Source and package
 
-- [npm package](https://www.npmjs.com/package/ngx-request-lock): Published library.
-- [GitHub repository](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs): Library source and this documentation site.
-- [Changelog](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs/blob/main/CHANGELOG.md): Release notes.
-
-## Optional
-
-- [License (MIT)](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs/blob/main/LICENSE)
+- [npm package](https://www.npmjs.com/package/ngx-request-lock)
+- [Library source by Salvatore Di Genua](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs/tree/main/projects/ngx-request-lock)
+- [Changelog](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs/blob/main/CHANGELOG.md)
+- [MIT license](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs/blob/main/LICENSE)

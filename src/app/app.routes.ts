@@ -62,39 +62,44 @@ const contentRoutes: Routes = [
 
 const italianCopy = [
   {
-    title: 'Richieste HTTP Angular: blocca i pulsanti | ngx-request-lock',
+    title: 'Pulsanti e richieste HTTP in Angular | ngx-request-lock',
     description:
-      'Disabilita i pulsanti Angular durante le richieste HTTP con una direttiva, interceptor e signal. Esempi per click, form e chiamate concatenate.',
+      'Disabilita i pulsanti Angular al clic con ngx-request-lock. Usa un signal per mostrare il caricamento e lo stesso ID per coordinare più richieste HTTP.',
   },
   {
-    title: 'Evitare richieste HTTP duplicate in Angular | ngx-request-lock',
+    title: 'Richieste HTTP duplicate in Angular | ngx-request-lock',
     description:
-      'Scopri come evitare doppi click e richieste HTTP duplicate in Angular: blocca la UI durante il caricamento e riabilitala anche in caso di errore.',
-    breadcrumb: 'Richieste duplicate',
+      'Due clic su Salva possono inviare due POST. Confronta una variabile booleana con il blocco del pulsante e scopri quando serve l’idempotenza sul server.',
+    headline: 'Evitare il doppio invio in Angular',
+    breadcrumb: 'Doppio invio',
   },
   {
-    title: 'Interceptor HTTP Angular e signal | ngx-request-lock',
+    title: 'Interceptor HTTP e signal in Angular | ngx-request-lock',
     description:
-      'Come funziona ngx-request-lock: HttpContextToken identifica il flusso, l’interceptor conta le richieste e un signal aggiorna i pulsanti.',
-    breadcrumb: 'Architettura',
+      'Segui il contatore di ngx-request-lock nel diagramma. Confronta un POST con un POST seguito da GET e scopri quando il pulsante si riattiva in Angular.',
+    headline: 'Come funziona l’interceptor HTTP',
+    breadcrumb: 'Interceptor HTTP',
   },
   {
-    title: 'Installare ngx-request-lock in Angular | Guida',
+    title: 'Installare ngx-request-lock in Angular 22 con npm',
     description:
-      'Installa ngx-request-lock in Angular 22+: configura provideRequestLock, collega HttpContext alle chiamate HTTP e applica la direttiva ai pulsanti.',
+      'Configura provideRequestLock() in Angular 22 o aggiungi l’interceptor a HttpClient. Prova il primo pulsante e verifica i timeout di 500 ms e 10 secondi.',
+    headline: 'Installare ngx-request-lock in Angular 22',
     breadcrumb: 'Installazione',
   },
   {
-    title: 'Disabilitare pulsanti durante HTTP in Angular | Guida',
+    title: 'Disabilitare un pulsante Angular al clic | ngxRequestLock',
     description:
-      'Esempi Angular con ngxRequestLock: disabilita il pulsante durante una richiesta HTTP, mostra lo stato di caricamento e gestisci salvataggio e form.',
+      'Usa ngxRequestLock ed event.context per disabilitare un pulsante durante una richiesta HTTP. Prova gli esempi con moduli, etichette e spinner.',
+    headline: 'Disabilitare un pulsante al clic',
     breadcrumb: 'Direttiva ngxRequestLock',
   },
   {
-    title: 'Bloccare form e richieste HTTP concatenate in Angular',
+    title: 'Concatenare POST e GET in Angular | ngx-request-lock',
     description:
-      'Usa un requestId condiviso per bloccare più pulsanti Angular durante POST e GET concatenati. Il conteggio delle richieste coordina lo stato della UI.',
-    breadcrumb: 'Flussi HTTP',
+      'Coordina Salva e Ricarica con lo stesso requestId durante un POST seguito da GET. Usa isPending() per controllare l’invio del modulo e mostrare il caricamento.',
+    headline: 'Concatenare richieste HTTP in Angular',
+    breadcrumb: 'Richieste concatenate',
   },
 ] as const;
 

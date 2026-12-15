@@ -73,6 +73,8 @@ export async function highlightToHtml(
     return await codeToHtml(code, {
       lang: language,
       theme: 'github-dark',
+      // Keep comments readable on the docs code surface, including on hover.
+      colorReplacements: { '#6a737d': '#94a3b8' },
       tabindex: 0,
     });
   } catch {

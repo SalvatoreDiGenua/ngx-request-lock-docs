@@ -31,11 +31,6 @@
 
   /* Surfaces */
   --color-page: #f9fbfd;
-  --color-flow-canvas: #102a43;
-  --color-flow-ink: #f4f9ff;
-  --color-flow-copy: #dce8f5;
-  --color-flow-accent: #80ddf5;
-  --color-flow-code: #1b3d59;
   --color-inline-code-bg: #e0ebf3;
   --color-inline-code-fg: #123d59;
   --color-brand-stage: #e8f2f8;
@@ -130,6 +125,7 @@
 
   /* Inline code inherits foreground so it never becomes invisible. */
   :where(code):not(pre code) {
+    overflow-wrap: anywhere;
     background-color: var(--color-inline-code-bg);
     color: var(--color-inline-code-fg);
     padding: 0.15em 0.4em;
@@ -166,79 +162,23 @@
 }
 
 @layer components {
-  .request-flow {
-    background: var(--color-flow-canvas);
-    color: var(--color-flow-ink);
+  ngx-diagram-block {
+    --flow-accent: var(--color-brand-active);
+    --flow-muted: var(--color-fg-subtle);
+    --flow-enabled: var(--color-emerald-800);
   }
 
-  .request-flow-stages {
-    display: grid;
-    gap: 3.5rem;
-    list-style: none;
-    margin: 0;
+  .dark ngx-diagram-block {
+    --flow-accent: var(--color-brand-fg-inverse);
+    --flow-muted: var(--color-fg-inverse-muted);
+    --flow-enabled: var(--color-emerald-300);
+  }
+
+  /* Include inline code in the translated event descriptions. */
+  ngx-diagram-block code {
+    color: var(--flow-accent);
+    background-color: transparent;
     padding: 0;
-  }
-
-  .request-flow-stage {
-    position: relative;
-    min-width: 0;
-  }
-
-  .request-flow-number {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: 1rem;
-    border-radius: 0.5rem;
-    background: var(--color-flow-accent);
-    color: var(--color-flow-canvas);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .request-flow .request-flow-code {
-    background: var(--color-flow-code);
-    color: var(--color-flow-accent);
-    padding: 0.625rem 0.5rem;
-    font-size: 0.8125rem;
-    border-radius: 0.375rem;
-    overflow-wrap: anywhere;
-  }
-
-  .request-flow-description,
-  .request-flow-caption {
-    color: var(--color-flow-copy);
-  }
-
-  .request-flow-caption {
-    max-width: 72ch;
-    padding-top: 1.5rem;
-  }
-
-  .request-flow-connector {
-    position: absolute;
-    bottom: -2.5rem;
-    left: -0.25rem;
-    width: 2.5rem;
-    height: 1.25rem;
-    rotate: 90deg;
-    color: var(--color-flow-accent);
-  }
-
-  @media (min-width: 1280px) {
-    .request-flow-stages {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2.75rem;
-    }
-
-    .request-flow-connector {
-      top: 0.375rem;
-      right: -2.625rem;
-      bottom: auto;
-      left: auto;
-      rotate: 0deg;
-    }
   }
 
   .docs-home-hero {

@@ -140,12 +140,13 @@ import {
   imports: [ReactiveFormsModule, RequestLockDirective],
   template: \`
     <form [formGroup]="form">
-      <input formControlName="email" type="email" />
-      <input formControlName="password" type="password" />
+      <label>Email <input formControlName="email" type="email" /></label>
+      <label>Password <input formControlName="password" type="password" /></label>
 
       <button
         ngxRequestLock
         #lock="requestLock"
+        type="button"
         [disabled]="form.invalid"
         (click)="submit(lock.requestId())"
       >
@@ -172,7 +173,7 @@ export class SignupForm {
   }
 }`;
 
-const PENDING_STATE_CODE = `import { Component, computed, inject, signal, viewChild } from '@angular/core';
+const PENDING_STATE_CODE = `import { Component, computed, inject, viewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {
   RequestLockDirective,
@@ -207,7 +208,7 @@ export class PendingSave {
 
   // Reactive pending flag derived from the shared service.
   protected readonly isPending = computed(() =>
-    this.lockService.isPending(this.lock().requestId)(),
+    this.lockService.isPending(this.lock().requestId())(),
   );
 
   protected save(id: string): void {
@@ -222,8 +223,7 @@ import { RequestLockDirective } from 'ngx-request-lock';
 
 /**
  * Docs-app-only example.
- * Extends RequestLockDirective and overrides setBlockStatus to render
- * a custom loading animation instead of toggling [disabled].
+ * Keep the native button lock and add a spinner.
  */
 @Directive({
   selector: '[ngxLoadingRequestLock]',
@@ -234,17 +234,16 @@ export class LoadingRequestLockDirective extends RequestLockDirective {
   private spinner: HTMLElement | null = null;
 
   protected override setBlockStatus(): void {
+    super.setBlockStatus();
     if (!this.button) return;
 
     if (this.isBlocked) {
-      this.localRenderer.setAttribute(this.button, 'aria-disabled', 'true');
       this.localRenderer.setAttribute(this.button, 'aria-busy', 'true');
       this.localRenderer.addClass(this.button, 'ngx-lock-loading');
       this.attachSpinner();
       return;
     }
 
-    this.localRenderer.removeAttribute(this.button, 'aria-disabled');
     this.localRenderer.removeAttribute(this.button, 'aria-busy');
     this.localRenderer.removeClass(this.button, 'ngx-lock-loading');
     this.detachSpinner();
@@ -266,7 +265,12 @@ export class LoadingRequestLockDirective extends RequestLockDirective {
   }
 }`;
 
-const CUSTOM_USAGE_CODE = `@Component({
+const CUSTOM_USAGE_CODE = `import { HttpClient } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
+import { createRequestLockContext } from 'ngx-request-lock';
+import { LoadingRequestLockDirective } from './loading-request-lock.directive';
+
+@Component({
   selector: 'ngx-fancy-save',
   imports: [LoadingRequestLockDirective],
   template: \`
@@ -418,7 +422,7 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
       <ngx-code-example
         [code]="saveCode"
         language="typescript"
-        title="Save (POST)"
+        [title]="t('shared.code.save')"
       />
 
       <section
@@ -437,7 +441,7 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
       <ngx-code-example
         [code]="deleteCode"
         language="typescript"
-        title="Delete (DELETE)"
+        [title]="t('shared.code.remove')"
       />
 
       <section
@@ -456,7 +460,7 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
       <ngx-code-example
         [code]="formCode"
         language="typescript"
-        title="Reactive form submit"
+        [title]="t('shared.code.form')"
       />
 
       <section
@@ -476,7 +480,7 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
         <p [innerHTML]="t('directiveUsage.formNote')"></p>
       </ngx-callout>
 
-      <ngx-section-heading>
+      <ngx-section-heading anchor="pending-state">
         {{ t('directiveUsage.pending.title') }}
       </ngx-section-heading>
 
@@ -501,7 +505,7 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
       <ngx-code-example
         [code]="pendingStateCode"
         language="typescript"
-        title="Signal-driven pending state"
+        [title]="t('shared.code.pending')"
       />
 
       <ul
@@ -539,13 +543,13 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
       <ngx-code-example
         [code]="customUsageCode"
         language="typescript"
-        title="Usage"
+        [title]="t('shared.code.usage')"
       />
 
       <ngx-code-example
         [code]="customStyleCode"
         language="css"
-        title="Consumer styles"
+        [title]="t('shared.code.styles')"
       />
 
       <section

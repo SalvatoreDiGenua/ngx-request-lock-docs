@@ -75,6 +75,8 @@ for (const { loc, lastmod } of urls) {
 // ---- per-page checks --------------------------------------------------------
 const titles = new Map();
 const descriptions = new Map();
+const anchors = new Map();
+const sectionLinks = [];
 
 for (const { loc } of urls) {
   const path = loc.slice(ORIGIN.length); // "/" or "/problem/"
@@ -105,14 +107,17 @@ for (const { loc } of urls) {
     );
   }
 
-  const internalLinks = new Set(
-    [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)]
-      .map(([, href]) => new URL(decode(href), loc))
-      .filter(
-        (url) => url.origin === ORIGIN && !/\.[a-z0-9]+$/i.test(url.pathname),
-      )
-      .map((url) => url.origin + url.pathname),
+  anchors.set(
+    loc,
+    new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
   );
+  const internalLinks = new Set();
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)) {
+    const url = new URL(decode(href), loc);
+    if (url.origin !== ORIGIN || /\.[a-z0-9]+$/i.test(url.pathname)) continue;
+    internalLinks.add(url.origin + url.pathname);
+    if (url.hash) sectionLinks.push({ from: loc, url });
+  }
   const nonCanonicalLinks = [...internalLinks].filter((url) => !locs.has(url));
   check(
     nonCanonicalLinks.length === 0,
@@ -147,6 +152,20 @@ for (const { loc } of urls) {
   if (descriptions.has(description))
     fail(`description duplicated with ${descriptions.get(description)}`);
   descriptions.set(description, loc);
+
+  const robots = attr(html, /<meta[^>]*name="robots"[^>]*>/, 'content');
+  check(!/\b(noindex|none)\b/i.test(robots ?? ''), 'page allows indexing');
+  for (const [prefix, attribute] of [
+    ['og', 'property'],
+    ['twitter', 'name'],
+  ]) {
+    for (const field of ['title', 'description', 'image']) {
+      const tag = new RegExp(
+        `<meta[^>]*${attribute}="${prefix}:${field}"[^>]*>`,
+      );
+      check(!!attr(html, tag, 'content'), `${prefix}:${field} is set`);
+    }
+  }
 
   const canonicals = html.match(/<link[^>]*rel="canonical"[^>]*>/g) ?? [];
   const canonical = attr(canonicals[0] ?? '', /<link[^>]*>/, 'href');
@@ -190,6 +209,7 @@ for (const { loc } of urls) {
     `${ldBlocks.length} JSON-LD block(s)`,
     'no JSON-LD found',
   );
+  const schemaTypes = new Set();
   for (const [, json] of ldBlocks) {
     let data;
     try {
@@ -197,6 +217,21 @@ for (const { loc } of urls) {
     } catch {
       fail('JSON-LD block is not valid JSON');
       continue;
+    }
+    schemaTypes.add(data['@type']);
+    if (data['@type'] === 'TechArticle') {
+      const heading = decode(
+        html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]?.trim() ?? '',
+      );
+      check(data.inLanguage === language, 'article language matches html');
+      check(
+        data.headline === heading,
+        'article headline matches the visible h1',
+      );
+      check(
+        data.description === description,
+        'article description matches the page',
+      );
     }
     const internal = [];
     (function walk(node) {
@@ -215,6 +250,23 @@ for (const { loc } of urls) {
       );
     }
   }
+  const expectedTypes =
+    englishPath === '/'
+      ? ['SoftwareSourceCode']
+      : ['TechArticle', 'BreadcrumbList'];
+  for (const type of expectedTypes) {
+    check(schemaTypes.has(type), type + ' structured data present');
+  }
+}
+
+for (const { from, url } of sectionLinks) {
+  check(
+    anchors
+      .get(url.origin + url.pathname)
+      ?.has(decodeURIComponent(url.hash.slice(1))),
+    `section link resolves: ${url.pathname}${url.hash}`,
+    `broken section link on ${from}: ${url.href}`,
+  );
 }
 
 // ---- robots / llms / redirects ------------------------------------------------

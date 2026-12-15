@@ -1,20 +1,7 @@
-/**
- * Interactive demos for the Examples page.
- *
- * Every demo below wires the real `ngxRequestLock` directive to a real HTTP
- * call against https://jsonplaceholder.typicode.com (a public fake REST API
- * used for docs and testing). Each demo follows the same three-piece pattern:
- *
- *   1. `ngxRequestLock` on the button.
- *   2. The native click event passed to the handler.
- *   3. `HttpClient` with the event's ready `{ context }` on a real endpoint.
- *
- * The library disables the button while the request remains pending in the
- * interceptor. When the request settles (success, error, or safety timeout),
- * the button re-enables automatically.
- */
+/** Interactive docs examples using the library and JSONPlaceholder. */
 
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
@@ -29,7 +16,7 @@ import { LoadingRequestLockDirective } from './loading-request-lock.directive';
 
 const API = 'https://jsonplaceholder.typicode.com';
 
-const IDLE: DemoStatus = { kind: 'idle', text: '' };
+const IDLE: DemoStatus = { kind: 'idle', key: '' };
 
 /* --------------------------------------------------------------------------
  * Shared button classes (Tailwind, matches the docs palette)
@@ -53,16 +40,11 @@ const BTN_DANGER =
 
 @Component({
   selector: 'ngx-native-click-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div class="flex flex-wrap items-center">
-      <button
-        ngxRequestLock
-        type="button"
-        [class]="btn"
-        (click)="ping($event)"
-      >
-        Ping with $event
+      <button ngxRequestLock type="button" [class]="btn" (click)="ping($event)">
+        {{ 'shared.demo.ping' | transloco }}
       </button>
       <ngx-demo-status-pill [status]="status()" />
     </div>
@@ -79,8 +61,8 @@ export class NativeClickDemo {
       .get<{ id: number }>(`${API}/posts/1`, { context: event.context })
       .subscribe({
         next: (post) =>
-          this.status.set({ kind: 'ok', text: `Loaded post #${post.id}` }),
-        error: () => this.status.set({ kind: 'error', text: 'Request failed' }),
+          this.status.set({ kind: 'ok', key: 'loaded', id: post.id }),
+        error: () => this.status.set({ kind: 'error', key: 'failed' }),
       });
   }
 }
@@ -120,8 +102,8 @@ export class BasicDemo {
       })
       .subscribe({
         next: (post) =>
-          this.status.set({ kind: 'ok', text: `Loaded post #${post.id}` }),
-        error: () => this.status.set({ kind: 'error', text: 'Request failed' }),
+          this.status.set({ kind: 'ok', key: 'loaded', id: post.id }),
+        error: () => this.status.set({ kind: 'error', key: 'failed' }),
       });
   }
 }
@@ -132,7 +114,7 @@ export class BasicDemo {
 
 @Component({
   selector: 'ngx-save-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div class="flex flex-wrap items-center">
       <button
@@ -142,7 +124,7 @@ export class BasicDemo {
         [class]="btn"
         (click)="save(lock.requestId())"
       >
-        Save
+        {{ 'shared.demo.save' | transloco }}
       </button>
       <ngx-demo-status-pill [status]="status()" />
     </div>
@@ -163,8 +145,8 @@ export class SaveDemo {
       )
       .subscribe({
         next: (created) =>
-          this.status.set({ kind: 'ok', text: `Saved (id ${created.id})` }),
-        error: () => this.status.set({ kind: 'error', text: 'Save failed' }),
+          this.status.set({ kind: 'ok', key: 'saved', id: created.id }),
+        error: () => this.status.set({ kind: 'error', key: 'saveFailed' }),
       });
   }
 }
@@ -175,7 +157,7 @@ export class SaveDemo {
 
 @Component({
   selector: 'ngx-delete-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div class="flex flex-wrap items-center">
       <button
@@ -185,7 +167,7 @@ export class SaveDemo {
         [class]="btn"
         (click)="remove(lock.requestId())"
       >
-        Delete
+        {{ 'shared.demo.remove' | transloco }}
       </button>
       <ngx-demo-status-pill [status]="status()" />
     </div>
@@ -201,8 +183,8 @@ export class DeleteDemo {
     this.http
       .delete(`${API}/posts/1`, { context: createRequestLockContext(id) })
       .subscribe({
-        next: () => this.status.set({ kind: 'ok', text: 'Deleted' }),
-        error: () => this.status.set({ kind: 'error', text: 'Delete failed' }),
+        next: () => this.status.set({ kind: 'ok', key: 'deleted' }),
+        error: () => this.status.set({ kind: 'error', key: 'removeFailed' }),
       });
   }
 }
@@ -213,9 +195,15 @@ export class DeleteDemo {
 
 @Component({
   selector: 'ngx-form-demo',
-  imports: [RequestLockDirective, ReactiveFormsModule, DemoStatusPillComponent],
+  imports: [
+    RequestLockDirective,
+    ReactiveFormsModule,
+    DemoStatusPillComponent,
+    TranslocoPipe,
+  ],
   template: `
     <form class="space-y-3" [formGroup]="form">
+      <p class="text-sm">{{ 'shared.demo.formNote' | transloco }}</p>
       <div class="flex flex-col gap-1">
         <label
           for="signup-email"
@@ -257,10 +245,11 @@ export class DeleteDemo {
           ngxRequestLock
           #lock="requestLock"
           [class]="btn"
+          type="button"
           [disabled]="form.invalid"
           (click)="submit(lock.requestId())"
         >
-          Sign up
+          {{ 'shared.demo.signup' | transloco }}
         </button>
         <ngx-demo-status-pill [status]="status()" />
       </div>
@@ -282,16 +271,21 @@ export class FormDemo {
     }
     this.status.set(IDLE);
     this.http
-      .post<{ id: number }>(`${API}/users`, this.form.getRawValue(), {
-        context: createRequestLockContext(id),
-      })
+      .post<{ id: number }>(
+        `${API}/users`,
+        { name: 'Demo' },
+        {
+          context: createRequestLockContext(id),
+        },
+      )
       .subscribe({
         next: (user) =>
           this.status.set({
             kind: 'ok',
-            text: `Signed up (id ${user.id})`,
+            key: 'signedUp',
+            id: user.id,
           }),
-        error: () => this.status.set({ kind: 'error', text: 'Sign up failed' }),
+        error: () => this.status.set({ kind: 'error', key: 'signupFailed' }),
       });
   }
 }
@@ -307,7 +301,7 @@ export class FormDemo {
 
 @Component({
   selector: 'ngx-pending-state-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div class="flex flex-wrap items-center">
       <button
@@ -339,9 +333,9 @@ export class FormDemo {
               d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
             ></path>
           </svg>
-          <span>Saving...</span>
+          <span>{{ 'shared.demo.saving' | transloco }}</span>
         } @else {
-          <span>Save</span>
+          <span>{{ 'shared.demo.save' | transloco }}</span>
         }
       </button>
       <ngx-demo-status-pill [status]="status()" />
@@ -375,8 +369,8 @@ export class PendingStateDemo {
       )
       .subscribe({
         next: (created) =>
-          this.status.set({ kind: 'ok', text: `Saved (id ${created.id})` }),
-        error: () => this.status.set({ kind: 'error', text: 'Save failed' }),
+          this.status.set({ kind: 'ok', key: 'saved', id: created.id }),
+        error: () => this.status.set({ kind: 'error', key: 'saveFailed' }),
       });
   }
 }
@@ -388,21 +382,15 @@ export class PendingStateDemo {
  * that participates in the same user flow: the primary action (POST), a
  * related action (Reset), and even the automatic follow-up refresh (GET).
  * All requests tagged with that id share one reference-counted lock, so the
- * entire panel stays disabled until the mutation *and* the refresh settle.
+ * pending signal stays true until both the POST and the GET finish.
  */
 
 @Component({
   selector: 'ngx-flow-lock-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <!--
-          Two buttons, one shared requestId. Both directives observe the
-          same pending signal, so clicking either one - or the automatic
-          GET refresh that follows - keeps both locked until the flow
-          settles.
-        -->
         <button
           ngxRequestLock
           [requestId]="flowId()"
@@ -410,7 +398,7 @@ export class PendingStateDemo {
           [class]="btn"
           (click)="save()"
         >
-          Save
+          {{ 'shared.demo.save' | transloco }}
         </button>
 
         <button
@@ -420,14 +408,14 @@ export class PendingStateDemo {
           [class]="btnSecondary"
           (click)="reset()"
         >
-          Reset
+          {{ 'shared.demo.refresh' | transloco }}
         </button>
 
         <ngx-demo-status-pill [status]="status()" />
       </div>
 
       <p class="text-xs text-slate-600 dark:text-slate-400">
-        Last loaded title:
+        {{ 'shared.demo.lastTitle' | transloco }}
         <code class="font-mono">{{ lastTitle() || '-' }}</code>
       </p>
     </div>
@@ -461,12 +449,12 @@ export class FlowLockDemo {
       )
       .subscribe({
         next: (created) => {
-          this.status.set({ kind: 'ok', text: `Saved (id ${created.id})` });
+          this.status.set({ kind: 'ok', key: 'saved', id: created.id });
           // Automatic follow-up refresh: same id, so the lock does not
           // release until the GET also settles.
           this.refresh(id);
         },
-        error: () => this.status.set({ kind: 'error', text: 'Save failed' }),
+        error: () => this.status.set({ kind: 'error', key: 'saveFailed' }),
       });
   }
 
@@ -485,7 +473,7 @@ export class FlowLockDemo {
       })
       .subscribe({
         next: (post) => this.lastTitle.set(post.title),
-        error: () => this.status.set({ kind: 'error', text: 'Refresh failed' }),
+        error: () => this.status.set({ kind: 'error', key: 'refreshFailed' }),
       });
   }
 }
@@ -501,7 +489,7 @@ export class FlowLockDemo {
 
 @Component({
   selector: 'ngx-in-flight-variant-demo',
-  imports: [RequestLockDirective, DemoStatusPillComponent],
+  imports: [RequestLockDirective, DemoStatusPillComponent, TranslocoPipe],
   template: `
     <div
       class="relative rounded-md border border-slate-200 p-4 transition-opacity dark:border-slate-700"
@@ -517,7 +505,7 @@ export class FlowLockDemo {
           [class]="btn"
           (click)="load()"
         >
-          Load post
+          {{ 'shared.demo.load' | transloco }}
         </button>
 
         <button
@@ -527,14 +515,14 @@ export class FlowLockDemo {
           [class]="btnDanger"
           (click)="destroy()"
         >
-          Delete
+          {{ 'shared.demo.remove' | transloco }}
         </button>
 
         <ngx-demo-status-pill [status]="status()" />
       </div>
 
       <p class="mt-3 text-xs text-slate-600 dark:text-slate-400">
-        Last loaded post id:
+        {{ 'shared.demo.lastId' | transloco }}
         <code class="font-mono">{{ postId() ?? '-' }}</code>
       </p>
 
@@ -593,9 +581,9 @@ export class InFlightVariantDemo {
       .subscribe({
         next: (post) => {
           this.postId.set(post.id);
-          this.status.set({ kind: 'ok', text: `Loaded #${post.id}` });
+          this.status.set({ kind: 'ok', key: 'loaded', id: post.id });
         },
-        error: () => this.status.set({ kind: 'error', text: 'Load failed' }),
+        error: () => this.status.set({ kind: 'error', key: 'loadFailed' }),
       });
   }
 
@@ -607,9 +595,9 @@ export class InFlightVariantDemo {
       .subscribe({
         next: () => {
           this.postId.set(null);
-          this.status.set({ kind: 'ok', text: 'Deleted' });
+          this.status.set({ kind: 'ok', key: 'deleted' });
         },
-        error: () => this.status.set({ kind: 'error', text: 'Delete failed' }),
+        error: () => this.status.set({ kind: 'error', key: 'removeFailed' }),
       });
   }
 }
@@ -621,12 +609,16 @@ export class InFlightVariantDemo {
  * directive" section. The directive is defined in this same folder
  * (`loading-request-lock.directive.ts`) and only exists in the docs app;
  * it never ships with the library. It overrides `setBlockStatus()` to
- * add a spinner and `aria-busy` instead of toggling `[disabled]`.
+ * add a spinner and `aria-busy` alongside the native button lock.
  */
 
 @Component({
   selector: 'ngx-loading-custom-demo',
-  imports: [LoadingRequestLockDirective, DemoStatusPillComponent],
+  imports: [
+    LoadingRequestLockDirective,
+    DemoStatusPillComponent,
+    TranslocoPipe,
+  ],
   styles: [
     `
       /*
@@ -669,7 +661,7 @@ export class InFlightVariantDemo {
         [class]="btn"
         (click)="save(lock.requestId())"
       >
-        <span>Save</span>
+        <span>{{ 'shared.demo.save' | transloco }}</span>
       </button>
       <ngx-demo-status-pill [status]="status()" />
     </div>
@@ -690,8 +682,8 @@ export class LoadingCustomDemo {
       )
       .subscribe({
         next: (created) =>
-          this.status.set({ kind: 'ok', text: `Saved (id ${created.id})` }),
-        error: () => this.status.set({ kind: 'error', text: 'Save failed' }),
+          this.status.set({ kind: 'ok', key: 'saved', id: created.id }),
+        error: () => this.status.set({ kind: 'error', key: 'saveFailed' }),
       });
   }
 }

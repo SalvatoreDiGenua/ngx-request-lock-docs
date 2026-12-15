@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DemoStatus } from './demos-types';
 
 /**
@@ -8,6 +9,7 @@ import { DemoStatus } from './demos-types';
  */
 @Component({
   selector: 'ngx-demo-status-pill',
+  imports: [TranslocoPipe],
   template: `
     @if (status().kind !== 'idle') {
       <span
@@ -34,7 +36,7 @@ import { DemoStatus } from './demos-types';
           [class.bg-rose-600]="status().kind === 'error'"
           [class.dark:bg-rose-400]="status().kind === 'error'"
         ></span>
-        {{ status().text }}
+        {{ 'shared.demo.' + status().key | transloco: { id: status().id } }}
       </span>
     }
   `,

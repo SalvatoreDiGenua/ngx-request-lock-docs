@@ -36,14 +36,19 @@ export const appConfig: ApplicationConfig = {
 };`;
 
 const CONTEXT_CODE = `import { HttpClient } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { createRequestLockContext } from 'ngx-request-lock';
 
-const http = inject(HttpClient);
+@Service()
+export class UserApi {
+  private readonly http = inject(HttpClient);
 
-http.post('/api/users', payload, {
-  context: createRequestLockContext(id),
-}).subscribe();`;
+  save(id: string, payload: { name: string }) {
+    return this.http.post('/api/users', payload, {
+      context: createRequestLockContext(id),
+    });
+  }
+}`;
 
 const DIRECTIVE_CODE = `import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -70,19 +75,6 @@ export class SaveButton {
       .subscribe();
   }
 }`;
-
-const FULL_CONFIG_CODE = `import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideRequestLock } from 'ngx-request-lock';
-
-import { routes } from './app.routes';
-
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideRequestLock(),
-  ],
-};`;
 
 const FULL_COMPONENT_CODE = `import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -268,7 +260,7 @@ export class Ping {
       </p>
 
       <ngx-code-example
-        [code]="fullConfigCode"
+        [code]="providerCode"
         language="typescript"
         [title]="t('installation.fullExample.configTitle')"
       />
@@ -310,6 +302,5 @@ export default class InstallationPage {
   protected readonly manualProviderCode = MANUAL_PROVIDER_CODE;
   protected readonly contextCode = CONTEXT_CODE;
   protected readonly directiveCode = DIRECTIVE_CODE;
-  protected readonly fullConfigCode = FULL_CONFIG_CODE;
   protected readonly fullComponentCode = FULL_COMPONENT_CODE;
 }

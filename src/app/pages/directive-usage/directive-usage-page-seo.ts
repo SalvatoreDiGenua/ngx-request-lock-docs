@@ -1,22 +1,18 @@
 import { RouteSeoData } from '../../core/services/seo-router-service';
 
+const description =
+  'Use ngxRequestLock and event.context to disable a button during an Angular HTTP request. Try form submission, loading labels and a custom spinner.';
+
 export const DIRECTIVE_USAGE_PAGE_SEO: RouteSeoData = {
-  title: 'Disable Angular buttons during HTTP requests | Examples',
-  description:
-    'Use ngxRequestLock to disable an Angular button while an HTTP request runs. Follow working examples for click events, forms, loading labels and spinners.',
-  ogTitle: 'Disable Angular buttons during HTTP requests | Examples',
-  ogDescription:
-    'See Angular code and live demos for disabling a button while an HTTP call runs, including form actions and loading labels.',
-  twitterTitle: 'Disable Angular buttons during HTTP requests | Examples',
-  twitterDescription:
-    'See Angular code and live demos for disabling a button while an HTTP call runs, including form actions and loading labels.',
+  title: 'Disable an Angular button on click | ngxRequestLock examples',
+  description,
   structuredData: [
     {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'Disable an Angular button while an HTTP request runs',
-      description:
-        'Use ngxRequestLock to disable an Angular button while an HTTP request runs. Follow working examples for click events, forms, loading labels and spinners.',
+      inLanguage: 'en',
+      headline: 'Disable an Angular button on click',
+      description,
       url: 'https://ngx-request-lock-docs.netlify.app/directive-usage/',
       author: {
         '@type': 'Person',

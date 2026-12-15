@@ -1,22 +1,18 @@
 import { RouteSeoData } from '../../core/services/seo-router-service';
 
+const description =
+  'Use one requestId to coordinate Save and Refresh across a POST and a GET. Check form submissions with isPending() and show when a panel is busy.';
+
 export const FLOW_LOCK_PAGE_SEO: RouteSeoData = {
-  title: 'Lock Angular forms across HTTP requests | ngx-request-lock',
-  description:
-    'Share one requestId across Angular form buttons and related POST and GET calls. See how reference counting tracks pending requests in a UI flow.',
-  ogTitle: 'Lock Angular forms across HTTP requests | ngx-request-lock',
-  ogDescription:
-    'Share one requestId across Angular buttons and POST and GET calls, with a pending-request signal for the flow.',
-  twitterTitle: 'Lock Angular forms across HTTP requests | ngx-request-lock',
-  twitterDescription:
-    'Share one requestId across Angular buttons and POST and GET calls, with a pending-request signal for the flow.',
+  title: 'Chain POST and GET requests in Angular | ngx-request-lock',
+  description,
   structuredData: [
     {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'Coordinate Angular form buttons across chained HTTP requests',
-      description:
-        'Share one requestId across Angular form buttons and related POST and GET calls. See how reference counting tracks pending requests in a UI flow.',
+      inLanguage: 'en',
+      headline: 'Chain HTTP requests in Angular',
+      description,
       url: 'https://ngx-request-lock-docs.netlify.app/flow-lock/',
       author: {
         '@type': 'Person',
@@ -42,7 +38,7 @@ export const FLOW_LOCK_PAGE_SEO: RouteSeoData = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Flow Lock Examples',
+          name: 'Chained HTTP requests',
           item: 'https://ngx-request-lock-docs.netlify.app/flow-lock/',
         },
       ],

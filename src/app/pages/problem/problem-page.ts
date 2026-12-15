@@ -3,34 +3,36 @@ import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { CodeExampleComponent } from '../../shared/ui/code-example/code-example';
 import { SectionHeadingComponent } from '../../shared/ui/section-heading/section-heading';
 
-const NAIVE_CODE = `@Component({
+const NAIVE_CODE = `import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+
+@Component({
   selector: 'ngx-save-user',
   template: \`
-    <button (click)="save()" [disabled]="loading">Save</button>
+    <button (click)="save()" [disabled]="loading()">Save</button>
   \`,
 })
 export class SaveUser {
   private readonly http = inject(HttpClient);
-  protected loading = false;
+  protected readonly loading = signal(false);
 
   protected save(): void {
-    this.loading = true;
-    this.http.post('/api/users', this.form.value).subscribe({
-      next: () => (this.loading = false),
-      error: () => (this.loading = false),
+    this.loading.set(true);
+    this.http.post('/api/users', { name: 'Ada' }).subscribe({
+      next: () => this.loading.set(false),
+      error: () => this.loading.set(false),
     });
   }
 }`;
 
-const LIBRARY_CODE = `@Component({
+const LIBRARY_CODE = `import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { RequestLockDirective, createRequestLockContext } from 'ngx-request-lock';
+
+@Component({
   selector: 'ngx-save-user',
   imports: [RequestLockDirective],
   template: \`
-    <!--
-      One shared \`requestId\` coordinates the whole flow:
-      both buttons and the follow-up GET are locked together
-      and only re-enable when everything settles.
-    -->
     <button
       ngxRequestLock
       [requestId]="flowId()"
@@ -55,7 +57,7 @@ export class SaveUser {
   protected save(): void {
     const id = this.flowId();
     this.http
-      .post('/api/users', this.form.value, {
+      .post('/api/users', { name: 'Ada' }, {
         context: createRequestLockContext(id),
       })
       // Automatic follow-up: same id, same lock.

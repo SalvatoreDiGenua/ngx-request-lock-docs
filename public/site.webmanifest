@@ -1,7 +1,7 @@
 {
   "name": "ngx-request-lock",
   "short_name": "ngx-request-lock",
-  "description": "UI locking bound to HTTP request lifecycle for Angular.",
+  "description": "Disable Angular buttons during HTTP requests and track loading state with signals.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

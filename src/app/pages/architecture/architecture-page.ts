@@ -1,38 +1,8 @@
 import { Component } from '@angular/core';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { CalloutComponent } from '../../shared/ui/callout/callout';
-import {
-  DiagramBlockComponent,
-  DiagramStage,
-} from '../../shared/ui/diagram-block/diagram-block';
+import { DiagramBlockComponent } from '../../shared/ui/diagram-block/diagram-block';
 import { SectionHeadingComponent } from '../../shared/ui/section-heading/section-heading';
-
-const REQUEST_STAGES: readonly DiagramStage[] = [
-  {
-    id: 'click',
-    titleKey: 'architecture.dataFlow.clickTitle',
-    code: 'ngxRequestLock',
-    descriptionKey: 'architecture.dataFlow.clickDescription',
-  },
-  {
-    id: 'context',
-    titleKey: 'architecture.dataFlow.contextTitle',
-    code: 'REQUEST_LOCK_ID',
-    descriptionKey: 'architecture.dataFlow.contextDescription',
-  },
-  {
-    id: 'interceptor',
-    titleKey: 'architecture.dataFlow.interceptorTitle',
-    code: 'requestLockInterceptor',
-    descriptionKey: 'architecture.dataFlow.interceptorDescription',
-  },
-  {
-    id: 'signal',
-    titleKey: 'architecture.dataFlow.signalTitle',
-    code: 'isPending(id): Signal<boolean>',
-    descriptionKey: 'architecture.dataFlow.signalDescription',
-  },
-];
 
 @Component({
   selector: 'ngx-architecture-page',
@@ -55,33 +25,11 @@ const REQUEST_STAGES: readonly DiagramStage[] = [
         [innerHTML]="t('architecture.intro')"
       ></p>
 
-      <ngx-section-heading anchor="building-blocks">
-        {{ t('architecture.buildingBlocks.title') }}
-      </ngx-section-heading>
-
-      <ul
-        class="list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300"
-        [innerHTML]="t('architecture.buildingBlocks.list')"
-      ></ul>
-
       <ngx-section-heading anchor="data-flow">
         {{ t('architecture.dataFlow.title') }}
       </ngx-section-heading>
 
-      <ngx-diagram-block
-        [stages]="stages"
-        [caption]="t('architecture.dataFlow.caption')"
-        [ariaLabel]="t('architecture.dataFlow.diagramAriaLabel')"
-      />
-
-      <ol
-        class="list-decimal space-y-2 pl-6 text-slate-700 dark:text-slate-300"
-        [innerHTML]="t('architecture.dataFlow.steps')"
-      ></ol>
-
-      <ngx-callout variant="info">
-        <p [innerHTML]="t('architecture.httpContextNote')"></p>
-      </ngx-callout>
+      <ngx-diagram-block />
 
       <ngx-section-heading anchor="reference-count">
         {{ t('architecture.refCount.title') }}
@@ -93,12 +41,33 @@ const REQUEST_STAGES: readonly DiagramStage[] = [
       ></p>
 
       <ngx-callout variant="note">
-        <p [innerHTML]="t('architecture.refCount.note')"></p>
+        <p [innerHTML]="t('architecture.timeouts')"></p>
       </ngx-callout>
+
+      <ngx-section-heading anchor="building-blocks">
+        {{ t('architecture.buildingBlocks.title') }}
+      </ngx-section-heading>
+
+      <ul
+        class="list-disc space-y-2 pl-6 text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('architecture.buildingBlocks.list')"
+      ></ul>
+
+      <ngx-callout variant="info">
+        <p [innerHTML]="t('architecture.httpContextNote')"></p>
+      </ngx-callout>
+
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('architecture.refCount.note')"
+      ></p>
+      <p
+        class="mt-4 text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('architecture.examples')"
+      ></p>
     </article>
   `,
 })
 export default class ArchitecturePage {
   protected readonly title = translateSignal('architecture.heading');
-  protected readonly stages = REQUEST_STAGES;
 }

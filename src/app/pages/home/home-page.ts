@@ -16,7 +16,7 @@ import { RequestLockDirective, RequestLockMouseEvent } from 'ngx-request-lock';
 export class SaveButton {
   private readonly http = inject(HttpClient);
 
-  save(event: RequestLockMouseEvent): void {
+  protected save(event: RequestLockMouseEvent): void {
     this.http.post('/api/items', {}, { context: event.context }).subscribe();
   }
 }`;
@@ -36,7 +36,7 @@ export class SaveButton {
           <h1
             class="mb-4 text-3xl font-semibold text-slate-950 sm:text-[2.5rem] dark:text-slate-50"
           >
-            {{ t('header.subtitle') }}
+            {{ t('home.hero.title') }}
           </h1>
 
           <p
@@ -47,7 +47,7 @@ export class SaveButton {
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a
               [routerLink]="language.path('/installation')"
-              class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 dark:focus-visible:outline-sky-300"
+              class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:bg-sky-700 dark:hover:bg-sky-800 dark:focus-visible:outline-sky-300"
             >
               <span>{{ t('nav.installation') }}</span>
               <svg
@@ -73,9 +73,11 @@ export class SaveButton {
           </div>
 
           <div class="docs-home-example">
-            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <h2
+              class="text-lg font-semibold text-slate-800 dark:text-slate-200"
+            >
               {{ t('home.hero.exampleTitle') }}
-            </p>
+            </h2>
             <ngx-code-block
               [code]="heroCode"
               language="typescript"
@@ -104,9 +106,10 @@ export class SaveButton {
           />
         </div>
 
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          {{ t('home.install.note') }}
-        </p>
+        <p
+          class="mt-2 text-sm text-slate-600 dark:text-slate-400"
+          [innerHTML]="t('home.install.note')"
+        ></p>
       </section>
 
       <section>

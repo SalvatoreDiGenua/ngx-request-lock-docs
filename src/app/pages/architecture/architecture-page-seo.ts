@@ -1,22 +1,18 @@
 import { RouteSeoData } from '../../core/services/seo-router-service';
 
+const description =
+  'Follow a click through HttpContext, the Angular HTTP interceptor and isPending(). Compare a single POST with a POST and GET that share a request ID.';
+
 export const ARCHITECTURE_PAGE_SEO: RouteSeoData = {
   title: 'Angular HTTP interceptor and signals | ngx-request-lock',
-  description:
-    'Understand how Angular HttpContext, a functional interceptor and signals track pending requests per ID and update buttons in ngx-request-lock.',
-  ogTitle: 'Angular HTTP interceptor and signals | ngx-request-lock',
-  ogDescription:
-    'Trace a request ID through Angular HttpContext, the interceptor and a signal that tracks pending HTTP calls.',
-  twitterTitle: 'Angular HTTP interceptor and signals | ngx-request-lock',
-  twitterDescription:
-    'Trace a request ID through Angular HttpContext, the interceptor and a signal that tracks pending HTTP calls.',
+  description,
   structuredData: [
     {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'How an Angular HTTP interceptor tracks button loading state',
-      description:
-        'Understand how Angular HttpContext, a functional interceptor and signals track pending requests per ID and update buttons in ngx-request-lock.',
+      inLanguage: 'en',
+      headline: 'How the HTTP interceptor works',
+      description,
       url: 'https://ngx-request-lock-docs.netlify.app/architecture/',
       author: {
         '@type': 'Person',

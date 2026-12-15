@@ -7,6 +7,7 @@ const ORIGIN = 'https://ngx-request-lock-docs.netlify.app';
 interface ItalianCopy {
   title: string;
   description: string;
+  headline?: string;
   breadcrumb?: string;
 }
 
@@ -37,7 +38,8 @@ export function localizedSeo(
     return {
       ...item,
       name: item['name'] === 'ngx-request-lock' ? item['name'] : italian.title,
-      headline: item['headline'] ? italian.title : undefined,
+      headline: italian.headline,
+      inLanguage: italian.headline ? 'it' : undefined,
       description: italian.description,
       url,
       isPartOf: item['isPartOf']
