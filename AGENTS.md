@@ -2,6 +2,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ## TypeScript Best Practices
 
+- Keep each TypeScript source and its matching test in a dedicated folder named after the source, e.g. `request-lock/request-lock.ts` and `request-lock/request-lock.spec.ts`. When adding a spec to an existing file, move the pair together and update imports and exports. Keep related templates and styles alongside the pair.
 - Use strict type checking
 - Prefer type inference when the type is obvious
 - Avoid the `any` type; use `unknown` when type is uncertain

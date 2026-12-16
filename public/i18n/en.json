@@ -14,7 +14,51 @@
     "sectionGuide": "Guide",
     "sectionUsage": "Usage"
   },
+  "groupDemo": {
+    "heading": "Lock a fieldset during a request",
+    "text": "Import <code>RequestLockGroupDirective</code> and <code>RequestLockDirective</code>. Use the same non-empty <code>requestId</code> on the fieldset and button. Pass <code>event.context</code> to the save request. The group observes the shared lock and respects its own <code>[disabled]</code> binding. Optional <code>manageAriaBusy</code> follows the pending count even after the click deadline. Let the directive manage that attribute exclusively. A blank ID disables the fieldset.",
+    "title": "Profile",
+    "name": "Display name",
+    "reference": "Account ID",
+    "why": "Why is help active?",
+    "hint": "The first legend is exempt from the fieldset lock. The account ID has its own disabled attribute.",
+    "try": "Start the simulated save. Try editing the name, then finish the operation. No data leaves this page.",
+    "start": "Start save",
+    "end": "Finish",
+    "busy": "Saving…",
+    "idle": "Ready"
+  },
+  "submitDemo": {
+    "title": "Prevent repeated form submissions",
+    "intro": "Add <code>ngxRequestLockForm</code> and a non-empty ID to the form. Use one <code>lockedSubmit</code> handler for Enter, clicks and <code>requestSubmit()</code>. Subscribe immediately with the supplied context so other forms sharing the ID see the request. A blank ID prevents submission. The form checks pending activity without a click timeout.",
+    "name": "Display name",
+    "try": "Press Enter or Save. While the simulated save is running, try another submission. The count should stay the same until you finish. No data is sent.",
+    "start": "Save",
+    "end": "Finish",
+    "retry": "Try requestSubmit()",
+    "count": "Submissions",
+    "idle": "Ready",
+    "busy": "Saving…",
+    "limits": "Leave <code>ngxRequestLock</code> off the submit button. Native <code>form.submit()</code> bypasses the submit event. For Reactive Forms updated on change, bind <code>[invalid]=\"form.invalid || form.pending\"</code>. For deferred updates or async validation, check validity in <code>ngSubmit</code> as shown below. Angular Signal Forms already provides <code>submit()</code> and <code>submitting()</code>. Choose a single submission path."
+  },
+  "advanced": {
+    "optionsTitle": "Configure lock timeouts",
+    "options": "Set defaults with <code>provideRequestLock()</code> or override them on a button. Use integer milliseconds from 1 to 2,147,483,647. <code>maxLockDuration</code> must exceed <code>activationTimeout</code> or be <code>null</code>. Invalid global values throw a <code>RangeError</code>. An invalid combination on a button falls back to both global values. The first click fixes the timers for that ID until release.",
+    "uploadTitle": "Keep an upload locked until it finishes",
+    "upload": "Pass <code>event.context</code> to the upload. Set <code>[maxLockDuration]=\"null\"</code> to remove the deadline or <code>[maxLockDuration]=\"60000\"</code> for a minute. The activation window still applies. Provide a way to cancel long requests. Without a deadline, an unfinished subscription can keep the button locked indefinitely.",
+    "readTitle": "Read the lock and the request count",
+    "read": "Use <code>#lock=\"requestLock\"</code> to read <code>locked()</code> before HTTP starts. <code>pending()</code> follows tracked work and <code>pendingCount()</code> reports the number of active operations. After a deadline, a request may still be pending. Pass the fresh <code>HttpContext</code> from <code>lock.context()</code> directly to your handler.",
+    "customTitle": "Connect a custom control",
+    "custom": "Call <code>injectRequestLock(id)</code> in an injection context, such as a field initializer. Bind its signals to the inputs of your control. This helper observes a fixed ID and starts no timers. Call <code>context()</code> for each request.",
+    "pollTitle": "Keep a lock between retries and polls",
+    "poll": "Place <code>track(id)</code> after <code>retry</code> on the outer Observable. It counts one operation per subscription, including pauses between attempts. Completion, error and cancellation release it. Leave the inner GET untagged to count the sequence once. If you also tag the GET, the count temporarily reaches two.",
+    "multiTitle": "Prevent conflicting actions",
+    "multi": "Pass each click’s context to its request. <code>lockWhenPending</code> checks other IDs with active work, even after their button deadline. It ignores the button’s own ID and does not propagate through other dependencies. Replace the array to change the rules. For a toolbar use <code>locks.isAnyPending(['save', 'delete'])</code> on an injected <code>RequestLockService</code>. The signal observes a snapshot of the IDs."
+  },
   "header": {
+    "darkMode": "Dark mode",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
     "title": "ngx-request-lock",
     "subtitle": "Angular buttons and HTTP requests",
     "languageSwitch": "IT: switch to Italian",
@@ -78,7 +122,7 @@
     "hero": {
       "exampleTitle": "Disable Save during a POST",
       "exampleLink": "Try the Angular button examples",
-      "intro": "ngx-request-lock is an Angular library that disables a button as soon as you click it. Pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code> to link the button to an HTTP request. The directive re-enables it when the request ends or after 10 seconds, whichever comes first.",
+      "intro": "ngx-request-lock is an Angular library that disables a button as soon as you click it. Pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code> to link the button to an HTTP request. By default, the lock clears when the request ends or after 10 seconds, whichever comes first.",
       "title": "Disable buttons during HTTP requests"
     },
     "install": {
@@ -107,12 +151,12 @@
     },
     "scope": {
       "title": "Does the library deduplicate requests?",
-      "list": "<li>It limits clicks on the button. It doesn’t cancel, debounce or merge requests that reach <code class=\"font-mono text-sm\">HttpClient</code>.</li><li>A second tab or another submission path can still send a POST. Use server-side idempotency when the operation must run only once.</li><li>After 10 seconds the clicked button can unlock while the call is still running. Check <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">how the safety timers work</a>.</li>"
+      "list": "<li>It limits clicks on the button. It doesn’t cancel, debounce or merge requests that reach <code class=\"font-mono text-sm\">HttpClient</code>.</li><li>A second tab or another submission path can still send a POST. Use server-side idempotency when the operation must run only once.</li><li>With the default settings, the clicked button can unlock after 10 seconds while the call is still running. Check <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">how the safety timers work</a>.</li>"
     }
   },
   "architecture": {
     "heading": "How the HTTP interceptor works",
-    "intro": "In ngx-request-lock, a click disables the button immediately. The Angular HTTP interceptor counts requests with the same <code class=\"font-mono text-sm\">requestId</code>. While the count is above zero, the signal returned by <code class=\"font-mono text-sm\">isPending(id)</code> is true and disables other buttons that share the ID.",
+    "intro": "In ngx-request-lock, a click locks the buttons that share a <code class=\"font-mono text-sm\">requestId</code>. The Angular HTTP interceptor counts active requests with that ID. The signal returned by <code class=\"font-mono text-sm\">isPending(id)</code> becomes true when the first request starts and stays true until the last one ends.",
     "dataFlow": {
       "title": "From click to unlock",
       "scenario": "Choose which requests to trace",
@@ -150,7 +194,7 @@
       "text": "Suppose a POST saves a profile and a GET reloads it. Start the GET in the POST’s <code class=\"font-mono text-sm\">next</code> callback, before the POST’s <code class=\"font-mono text-sm\">finalize</code> runs. The count goes from 1 to 2, back to 1 and finally to 0. If you wait until the count reaches 0 to start the GET, the buttons can briefly become available. An error or an unsubscribe also runs <code class=\"font-mono text-sm\">finalize</code> for that request.",
       "note": "Each call to <code class=\"font-mono text-sm\">isPending(id)</code> creates a computed signal. For a fixed ID, keep the signal in a component field and read its value in the template."
     },
-    "timeouts": "<strong>Can Save become available while a request is still running?</strong> Yes. After 10 seconds the clicked button can unlock even if the signal is still true. The timer neither cancels the HTTP call nor resets the count. See <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">both safety timeouts</a>.",
+    "timeouts": "<strong>Can Save become available while a request is still running?</strong> Yes. By default, after 10 seconds all linked buttons can unlock even if the signal is still true. The timer neither cancels the HTTP call nor resets the count. See <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">both safety timeouts</a>.",
     "buildingBlocks": {
       "title": "Which API handles each step?",
       "list": "<li><code class=\"font-mono text-sm\">provideRequestLock()</code> registers <code class=\"font-mono text-sm\">HttpClient</code> with the functional interceptor.</li><li><code class=\"font-mono text-sm\">RequestLockDirective</code> adds <code class=\"font-mono text-sm\">requestId</code> and <code class=\"font-mono text-sm\">context</code> to the click event on the element with <code class=\"font-mono text-sm\">[ngxRequestLock]</code> and controls the button’s <code class=\"font-mono text-sm\">disabled</code> attribute.</li><li><code class=\"font-mono text-sm\">createRequestLockContext(id)</code> builds an <code class=\"font-mono text-sm\">HttpContext</code> when you have an ID instead of a click event.</li><li><code class=\"font-mono text-sm\">requestLockInterceptor</code> reads the <code class=\"font-mono text-sm\">REQUEST_LOCK_ID</code> token. If the ID is missing, the request passes through untracked.</li><li><code class=\"font-mono text-sm\">RequestLockService</code> keeps a separate counter for each ID. Components can read <code class=\"font-mono text-sm\">isPending(id)</code> to display a loading indicator.</li>"
@@ -192,13 +236,13 @@
     },
     "lifecycle": {
       "title": "When does the button unlock?",
-      "text": "The directive unlocks the button when the last tracked call ends. The safety timers below apply to the button you clicked.",
-      "steps": "<li>A click disables the button immediately.</li><li>The interceptor counts active calls for that ID. A response, error or unsubscribe runs the cleanup in <code class=\"font-mono text-sm\">finalize</code> when the request ends.</li><li>At zero active calls the pending signal becomes false and the directive enables the button.</li>"
+      "text": "Buttons sharing a request ID share one lock. A button created during the operation picks up the current lock immediately.",
+      "steps": "<li>A click disables the button immediately.</li><li>The interceptor counts active calls for that ID. A response, error or unsubscribe runs the cleanup in <code class=\"font-mono text-sm\">finalize</code> when the request ends.</li><li>At zero active calls the pending signal becomes false and the directive releases its lock.</li>"
     },
     "safety": {
       "title": "What do the safety timers do?",
-      "text": "Both timers start on click. Neither changes the HTTP request or the count.",
-      "bullets": "<li>After <strong>500 ms</strong>, the button unlocks if this directive instance has never observed a pending request. If you expected a longer lock, check the interceptor and <code class=\"font-mono text-sm\">event.context</code>.</li><li>After <strong>10 seconds</strong>, the clicked button unlocks even if the request is still running. Other buttons with the same ID can remain disabled.</li>"
+      "text": "By default, the first click starts two timers for the group. Requests started without a click have no safety deadline.",
+      "bullets": "<li>After <strong>500 ms</strong>, the lock clears if no request started after this click. If you expected a longer lock, check the interceptor and <code class=\"font-mono text-sm\">event.context</code>.</li><li>After <strong>10 seconds</strong>, all buttons with that ID release the lock, even if a request is still running.</li><li>Put <code>[disabled]=\"form.invalid\"</code> and <code>ngxRequestLock</code> on the same native button. It stays disabled while the form is invalid.</li>"
     },
     "fullExample": {
       "title": "Test the setup with a GET",
@@ -256,7 +300,7 @@
   },
   "directiveUsage": {
     "heading": "Disable an Angular button on click",
-    "intro": "Add <code class=\"font-mono text-sm\">ngxRequestLock</code> to the button and pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code>. This links the click to one HTTP request. The button unlocks when the call ends or after the <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">10-second safety timeout</a>. Try the demos below or <a class=\"underline underline-offset-2\" href=\"/flow-lock/\">coordinate several buttons</a>.",
+    "intro": "Add <code class=\"font-mono text-sm\">ngxRequestLock</code> to the button and pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code>. This links the click to one HTTP request. The button unlocks when the call ends or after the <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">default 10-second safety timeout</a>. Try the demos below or <a class=\"underline underline-offset-2\" href=\"/flow-lock/\">coordinate several buttons</a>. You can also <a class=\"underline\" href=\"/directive-usage/#read\">read signals</a> or <a class=\"underline\" href=\"/directive-usage/#group\">lock a fieldset</a>.",
     "nativeClick": {
       "title": "Pass the context through $event",
       "text": "Place <code class=\"font-mono text-sm\">(click)</code> and <code class=\"font-mono text-sm\">ngxRequestLock</code> on the same element. The directive adds the request ID and a ready-to-use <code class=\"font-mono text-sm\">HttpContext</code> to the click event.",
@@ -274,9 +318,9 @@
     "formNote": "A button lock only covers that button. To handle Enter and programmatic submissions, check validity and pending state in the submit handler too. See <a class=\"underline underline-offset-2\" href=\"/flow-lock/#form-refresh\">the form with a shared ID</a>.",
     "pending": {
       "title": "Show a loading label or spinner",
-      "text": "Read the signal returned by <code class=\"font-mono text-sm\">RequestLockService.isPending(id)</code> to change Save to Saving… while the HTTP request is active.",
-      "bullets": "<li><code class=\"font-mono text-sm\">viewChild.required(RequestLockDirective)</code> finds the directive on the button.</li><li>Call <code class=\"font-mono text-sm\">lock().requestId()</code> to get the ID. The service returns a signal, so read its value with <code class=\"font-mono text-sm\">()</code> inside <code class=\"font-mono text-sm\">computed</code>.</li><li>Use <code class=\"font-mono text-sm\">@if</code> for the label and <code class=\"font-mono text-sm\">[attr.aria-busy]</code> for assistive technology.</li>",
-      "tip": "A loading label can outlast the button lock. The signal follows the request count even after the 10-second timer expires."
+      "text": "Use <code>lock.pending()</code> in the template to change Save to Saving… while the request is active.",
+      "bullets": "<li>Use <code>#lock=\"requestLock\"</code> to access the directive on the button.</li><li>Use <code>@if</code> for the label and <code>[attr.aria-busy]</code> for assistive technology.</li><li>Outside the template, use <code>RequestLockService.isPending(id)</code> to observe the same ID.</li>",
+      "tip": "A loading label can outlast the button lock. The signal follows the request count even after the configured deadline."
     },
     "custom": {
       "title": "Extend the directive with a spinner",
@@ -293,16 +337,17 @@
   },
   "flowLock": {
     "heading": "Chain HTTP requests in Angular",
-    "intro": "To keep Save and Refresh disabled while a form saves and reloads, give both buttons the same <code class=\"font-mono text-sm\">requestId</code>. Pass that ID to <code class=\"font-mono text-sm\">createRequestLockContext()</code> for the POST and the GET. For one request, use the <a class=\"underline underline-offset-2\" href=\"/directive-usage/\">single-button example</a>.",
+    "intro": "To keep Save and Refresh disabled while a form saves and reloads, give both buttons the same <code class=\"font-mono text-sm\">requestId</code>. Pass that ID to <code class=\"font-mono text-sm\">createRequestLockContext()</code> for the POST and the GET. For one request, use the <a class=\"underline underline-offset-2\" href=\"/directive-usage/\">single-button example</a>. Jump to <a class=\"underline\" href=\"/flow-lock/#poll\">polling</a>, <a class=\"underline\" href=\"/flow-lock/#multi\">conflicting actions</a> or <a class=\"underline\" href=\"/flow-lock/#locked-submit\">form submission</a>.",
     "sharedFlow": {
       "title": "Share one ID across buttons",
       "text": "The POST saves the record. Its <code class=\"font-mono text-sm\">next</code> callback starts the GET before the POST finishes, so the counter never reaches zero between the two calls.",
       "tip": "Keep the ID stable for the whole operation. Give unrelated actions separate IDs so saving one row won’t disable every row.",
-      "bullets": "<li>Bind <code class=\"font-mono text-sm\">[requestId]</code> to both buttons and pass the same ID to each request.</li><li>The interceptor counts each active subscription. It subtracts one when a request completes, fails or is cancelled.</li><li>After 10 seconds, the button you clicked may unlock while the other one is still disabled. <a class=\"underline underline-offset-2\" href=\"/architecture/#data-flow\">Trace both requests in the diagram</a>.</li>"
+      "bullets": "<li>Bind <code class=\"font-mono text-sm\">[requestId]</code> to both buttons and pass the same ID to each request.</li><li>The interceptor counts each active subscription. It subtracts one when a request completes, fails or is cancelled.</li><li>By default, after 10 seconds, both buttons release the lock. The counter keeps tracking active requests. <a class=\"underline underline-offset-2\" href=\"/architecture/#data-flow\">Trace both requests in the diagram</a>.</li>"
     },
     "formRefresh": {
       "title": "Submit a form and reload the saved record",
-      "text": "Use <code class=\"font-mono text-sm\">(ngSubmit)</code> for both keyboard and button submissions. Check <code class=\"font-mono text-sm\">form.invalid</code> and <code class=\"font-mono text-sm\">pending()</code> in the handler as well as on Save. Refresh uses the directive with the same ID. The GET uses the record ID from the POST response."
+      "text": "Use <code class=\"font-mono text-sm\">(ngSubmit)</code> for both keyboard and button submissions. Check <code class=\"font-mono text-sm\">form.invalid</code>, <code>form.pending</code> and <code class=\"font-mono text-sm\">pending()</code> in the handler as well as on Save. Refresh uses the directive with the same ID. The GET uses the record ID from the POST response.",
+      "deferred": "With <code>updateOn: 'submit'</code>, use <code>[disabled]=\"pending()\"</code> on Save. An initially empty required field can still look invalid after typing. Allow the first submit so Angular can synchronize the values. Keep all three checks in <code>ngSubmit</code>. If asynchronous validation is still pending, submit again once the form is valid."
     },
     "inFlight": {
       "title": "Show a busy state on a panel",

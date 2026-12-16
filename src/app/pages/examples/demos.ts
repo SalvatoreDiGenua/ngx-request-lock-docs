@@ -1,6 +1,6 @@
 /** Interactive docs examples using the library and JSONPlaceholder. */
 
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -293,10 +293,7 @@ export class FormDemo {
 /* --------------------------------------------------------------------------
  * 5. Pending-state variant ("Saving..." + spinner)
  * ------------------------------------------------------------------------
- * Angular-native: reads `RequestLockService.isPending(lock.requestId())` as a
- * signal via `viewChild(RequestLockDirective)`, then flips the label and
- * shows an inline SVG spinner. No directive extension needed; no
- * host-decorator hacks; no per-component `loading` boolean.
+ * Read the signal directly from the directive on the button.
  */
 
 @Component({
@@ -309,10 +306,10 @@ export class FormDemo {
         #lock="requestLock"
         type="button"
         [class]="btn"
-        [attr.aria-busy]="isPending() ? 'true' : null"
+        [attr.aria-busy]="lock.pending() ? 'true' : null"
         (click)="save(lock.requestId())"
       >
-        @if (isPending()) {
+        @if (lock.pending()) {
           <svg
             class="h-4 w-4 animate-spin"
             viewBox="0 0 24 24"
@@ -347,18 +344,6 @@ export class PendingStateDemo {
   protected readonly status = signal<DemoStatus>(IDLE);
 
   private readonly http = inject(HttpClient);
-  private readonly lockService = inject(RequestLockService);
-  private readonly lock = viewChild.required(RequestLockDirective);
-
-  /**
-   * Reactive pending flag derived from the shared service.
-   * `isPending(id)` returns a `Signal<boolean>` per id; wrapping it in a
-   * `computed` keeps the id lookup reactive if the directive re-mounts.
-   */
-  protected readonly isPending = computed(() =>
-    this.lockService.isPending(this.lock().requestId())(),
-  );
-
   protected save(id: string): void {
     this.status.set(IDLE);
     this.http

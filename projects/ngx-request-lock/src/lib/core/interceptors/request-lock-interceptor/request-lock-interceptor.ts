@@ -1,8 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { finalize } from 'rxjs/operators';
-import { REQUEST_LOCK_ID } from '../tokens/request-lock-token';
-import { RequestLockService } from '../services/request-lock-service';
+import { REQUEST_LOCK_ID } from '../../tokens/request-lock-token';
+import { RequestLockService } from '../../services/request-lock-service/request-lock-service';
 
 export const requestLockInterceptor: HttpInterceptorFn = (req, next) => {
   const trackingId = req.context.get(REQUEST_LOCK_ID);
@@ -14,9 +14,11 @@ export const requestLockInterceptor: HttpInterceptorFn = (req, next) => {
   const trackingService = inject(RequestLockService);
   trackingService.start(trackingId);
 
-  return next(req).pipe(
-    finalize(() => {
-      trackingService.end(trackingId);
-    }),
-  );
+  // A downstream interceptor can throw before there is an Observable to finalize.
+  try {
+    return next(req).pipe(finalize(() => trackingService.end(trackingId)));
+  } catch (error) {
+    trackingService.end(trackingId);
+    throw error;
+  }
 };

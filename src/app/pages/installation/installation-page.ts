@@ -251,6 +251,22 @@ export class Ping {
         [innerHTML]="t('installation.safety.bullets')"
       ></ul>
 
+      <ngx-section-heading anchor="options">{{
+        t('advanced.optionsTitle')
+      }}</ngx-section-heading>
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('advanced.options')"
+      ></p>
+      <ngx-code-example [code]="optionsCode" language="typescript" />
+      <ngx-section-heading anchor="upload" level="h3">{{
+        t('advanced.uploadTitle')
+      }}</ngx-section-heading>
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('advanced.upload')"
+      ></p>
+      <ngx-code-example [code]="uploadCode" language="html" />
       <ngx-section-heading anchor="full-example">
         {{ t('installation.fullExample.title') }}
       </ngx-section-heading>
@@ -296,6 +312,21 @@ export class Ping {
   `,
 })
 export default class InstallationPage {
+  protected readonly optionsCode = `import { provideRequestLock } from 'ngx-request-lock';
+
+// In app.config.ts
+export const appConfig = {
+  providers: [
+    provideRequestLock({
+      activationTimeout: 800,
+      maxLockDuration: 30_000,
+    }),
+  ],
+};`;
+  protected readonly uploadCode = `<button type="button" ngxRequestLock requestId="upload"
+        [maxLockDuration]="null" (click)="upload($event)">
+  Upload
+</button>`;
   protected readonly title = translateSignal('installation.heading');
   protected readonly installCmd = INSTALL_CMD;
   protected readonly providerCode = PROVIDER_CODE;

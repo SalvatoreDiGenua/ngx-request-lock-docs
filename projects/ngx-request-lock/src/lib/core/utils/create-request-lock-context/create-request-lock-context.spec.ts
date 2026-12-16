@@ -1,5 +1,5 @@
 import { createRequestLockContext } from './create-request-lock-context';
-import { REQUEST_LOCK_ID } from '../tokens/request-lock-token';
+import { REQUEST_LOCK_ID } from '../../tokens/request-lock-token';
 
 describe('createRequestLockContext', () => {
   it('returns an HttpContext with the id set under REQUEST_LOCK_ID', () => {

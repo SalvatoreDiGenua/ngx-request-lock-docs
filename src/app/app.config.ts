@@ -2,7 +2,6 @@ import {
   ApplicationConfig,
   inject,
   isDevMode,
-  PLATFORM_ID,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
@@ -20,29 +19,11 @@ import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { provideClientHydration } from '@angular/platform-browser';
 import { SeoRouterService } from './core/services/seo-router-service';
 import {
-  isPlatformBrowser,
   LocationStrategy,
   TrailingSlashPathLocationStrategy,
 } from '@angular/common';
 
-class NoopStorage implements Storage {
-  length = 0;
-  clear(): void {
-    //
-  }
-  getItem(): string | null {
-    return null;
-  }
-  key(): string | null {
-    return null;
-  }
-  removeItem(): void {
-    //
-  }
-  setItem(): void {
-    //
-  }
-}
+import { preferences } from './core/preferences';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -71,11 +52,7 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader,
     }),
     provideTranslocoPersistLang({
-      storage: {
-        useFactory: (platformId: object) =>
-          isPlatformBrowser(platformId) ? localStorage : new NoopStorage(),
-        deps: [PLATFORM_ID],
-      },
+      storage: { useValue: preferences },
       storageKey: 'ngx-request-lock-docs.language',
     }),
     provideClientHydration(),

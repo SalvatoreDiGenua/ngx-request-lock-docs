@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RequestLockGroupDirective } from 'ngx-request-lock';
+import { demoOperation } from '../../examples/demo-operation';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
-import { CalloutComponent } from '../../shared/ui/callout/callout';
-import { CodeExampleComponent } from '../../shared/ui/code-example/code-example';
-import { LinkCardComponent } from '../../shared/ui/link-card/link-card';
-import { SectionHeadingComponent } from '../../shared/ui/section-heading/section-heading';
+import { CalloutComponent } from '../../../shared/ui/callout/callout';
+import { CodeExampleComponent } from '../../../shared/ui/code-example/code-example';
+import { LinkCardComponent } from '../../../shared/ui/link-card/link-card';
+import { SectionHeadingComponent } from '../../../shared/ui/section-heading/section-heading';
 import {
   BasicDemo,
   DeleteDemo,
@@ -12,7 +14,7 @@ import {
   NativeClickDemo,
   PendingStateDemo,
   SaveDemo,
-} from '../examples/demos';
+} from '../../examples/demos';
 
 const NATIVE_CLICK_CODE = `import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -173,11 +175,10 @@ export class SignupForm {
   }
 }`;
 
-const PENDING_STATE_CODE = `import { Component, computed, inject, viewChild } from '@angular/core';
+const PENDING_STATE_CODE = `import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {
   RequestLockDirective,
-  RequestLockService,
   createRequestLockContext,
 } from 'ngx-request-lock';
 
@@ -189,10 +190,10 @@ import {
       ngxRequestLock
       #lock="requestLock"
       type="button"
-      [attr.aria-busy]="isPending() ? 'true' : null"
+      [attr.aria-busy]="lock.pending() ? 'true' : null"
       (click)="save(lock.requestId())"
     >
-      @if (isPending()) {
+      @if (lock.pending()) {
         <span class="spinner" aria-hidden="true"></span>
         <span>Saving...</span>
       } @else {
@@ -203,14 +204,6 @@ import {
 })
 export class PendingSave {
   private readonly http = inject(HttpClient);
-  private readonly lockService = inject(RequestLockService);
-  private readonly lock = viewChild.required(RequestLockDirective);
-
-  // Reactive pending flag derived from the shared service.
-  protected readonly isPending = computed(() =>
-    this.lockService.isPending(this.lock().requestId())(),
-  );
-
   protected save(id: string): void {
     this.http
       .post('/api/users', {}, { context: createRequestLockContext(id) })
@@ -317,8 +310,83 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
 }`;
 
 @Component({
+  selector: 'ngx-request-lock-group-demo',
+  imports: [RequestLockGroupDirective, TranslocoDirective],
+  template: ` <section
+    *transloco="let t; prefix: 'groupDemo'"
+    class="my-6 rounded-xl border border-slate-300 p-4 sm:p-5 dark:border-slate-700"
+    [attr.aria-label]="t('title')"
+  >
+    <p class="mb-3 text-sm text-slate-700 dark:text-slate-300">
+      {{ t('try') }}
+    </p>
+    <fieldset ngxRequestLockGroup requestId="docs-group" manageAriaBusy>
+      <legend
+        class="flex w-full items-center justify-between gap-3 font-semibold"
+      >
+        {{ t('title') }}
+        <button
+          type="button"
+          class="min-h-11 cursor-pointer text-sm text-sky-800 underline underline-offset-4 dark:text-sky-300"
+          [attr.aria-expanded]="hint()"
+          (click)="hint.set(!hint())"
+        >
+          {{ t('why') }}
+        </button>
+      </legend>
+      @if (hint()) {
+        <p class="mb-3 text-sm">{{ t('hint') }}</p>
+      }
+      <div class="grid gap-3 text-sm sm:grid-cols-2">
+        <label
+          >{{ t('name')
+          }}<input
+            class="mt-1 block min-h-11 w-full rounded-md border border-slate-500 bg-white px-3 text-base disabled:bg-slate-200 disabled:text-slate-600 dark:bg-slate-900 dark:disabled:bg-slate-800 dark:disabled:text-slate-300"
+            value="Alex"
+        /></label>
+        <label
+          >{{ t('reference')
+          }}<input
+            class="mt-1 block min-h-11 w-full rounded-md border border-slate-500 bg-white px-3 text-base disabled:bg-slate-200 disabled:text-slate-600 dark:bg-slate-900 dark:disabled:bg-slate-800 dark:disabled:text-slate-300"
+            value="PR-101"
+            disabled
+        /></label>
+      </div>
+    </fieldset>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <button
+        data-start
+        type="button"
+        class="min-h-11 cursor-pointer rounded-lg bg-sky-800 px-4 text-sm font-semibold text-white hover:bg-sky-900 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200"
+        [disabled]="demo.active()"
+        (click)="demo.start()"
+      >
+        {{ t('start') }}
+      </button>
+      <button
+        data-end
+        type="button"
+        class="min-h-11 cursor-pointer rounded-lg border border-slate-400 px-4 text-sm font-semibold hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-slate-800"
+        [disabled]="!demo.active()"
+        (click)="demo.end()"
+      >
+        {{ t('end') }}
+      </button>
+      <span role="status" class="text-sm">{{
+        t(demo.active() ? 'busy' : 'idle')
+      }}</span>
+    </div>
+  </section>`,
+})
+export class RequestLockGroupDemo {
+  protected readonly demo = demoOperation('docs-group');
+  protected readonly hint = signal(false);
+}
+
+@Component({
   selector: 'ngx-directive-usage-page',
   imports: [
+    RequestLockGroupDemo,
     TranslocoDirective,
     CalloutComponent,
     CodeExampleComponent,
@@ -517,6 +585,22 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
         <p [innerHTML]="t('directiveUsage.pending.tip')"></p>
       </ngx-callout>
 
+      <ngx-section-heading anchor="read">{{
+        t('advanced.readTitle')
+      }}</ngx-section-heading>
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('advanced.read')"
+      ></p>
+      <ngx-code-example [code]="readCode" language="html" />
+      <ngx-section-heading anchor="custom" level="h3">{{
+        t('advanced.customTitle')
+      }}</ngx-section-heading>
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('advanced.custom')"
+      ></p>
+      <ngx-code-example [code]="customCode" language="typescript" />
       <ngx-section-heading>
         {{ t('directiveUsage.custom.title') }}
       </ngx-section-heading>
@@ -569,6 +653,15 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
         <p [innerHTML]="t('directiveUsage.custom.warning')"></p>
       </ngx-callout>
 
+      <ngx-section-heading anchor="group">{{
+        t('groupDemo.heading')
+      }}</ngx-section-heading>
+      <p
+        class="text-slate-700 dark:text-slate-300"
+        [innerHTML]="t('groupDemo.text')"
+      ></p>
+      <ngx-code-example [code]="groupCode" language="html" />
+      <ngx-request-lock-group-demo />
       <ngx-section-heading>
         {{ t('directiveUsage.next.title') }}
       </ngx-section-heading>
@@ -584,6 +677,44 @@ const CUSTOM_STYLE_CODE = `/* consumer styles */
   `,
 })
 export default class DirectiveUsagePage {
+  protected readonly readCode = `<button type="button" ngxRequestLock requestId="save"
+        #lock="requestLock" (click)="save(lock.context())">
+  @if (lock.pending()) {
+    Saving ({{ lock.pendingCount() }})
+  } @else {
+    Save
+  }
+</button>`;
+  protected readonly customCode = `import { Component, inject, input } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { injectRequestLock } from 'ngx-request-lock';
+
+@Component({
+  selector: 'app-save',
+  template: \`
+    <button type="button" [disabled]="invalid() || save.pending()"
+            [attr.aria-busy]="save.pending()" (click)="submit()">
+      Save
+    </button>
+  \`
+})
+export class Save {
+  readonly invalid = input(false);
+  protected readonly save = injectRequestLock('save');
+  private readonly http = inject(HttpClient);
+
+  protected submit() {
+    this.http.post('/api/profile', {}, {
+      context: this.save.context()
+    }).subscribe();
+  }
+}`;
+  protected readonly groupCode = `<fieldset ngxRequestLockGroup requestId="profile" manageAriaBusy>
+  <legend>Profile</legend>
+  <label>Name <input name="name" /></label>
+</fieldset>
+<button type="button" ngxRequestLock requestId="profile"
+        (click)="save($event)">Save</button>`;
   protected readonly title = translateSignal('directiveUsage.heading');
   protected readonly nativeClickCode = NATIVE_CLICK_CODE;
   protected readonly basicCode = BASIC_CODE;

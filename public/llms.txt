@@ -8,8 +8,8 @@
 - [Prevent double submits](https://ngx-request-lock-docs.netlify.app/problem/): Loading flags, repeated clicks and the limits of client-side protection.
 - [HTTP interceptor and signals](https://ngx-request-lock-docs.netlify.app/architecture/): Compare the active request count for a POST with and without a follow-up GET.
 - [Install and configure](https://ngx-request-lock-docs.netlify.app/installation/): Angular peer dependencies, provideRequestLock(), manual registration and safety timers.
-- [Button examples](https://ngx-request-lock-docs.netlify.app/directive-usage/): Click handlers, forms, pending labels and custom spinners.
-- [Chained requests](https://ngx-request-lock-docs.netlify.app/flow-lock/): Share a requestId across buttons, a POST and a GET.
+- [Button examples](https://ngx-request-lock-docs.netlify.app/directive-usage/): Button signals, injectRequestLock, custom spinners and fieldsets with ngxRequestLockGroup.
+- [Chained requests](https://ngx-request-lock-docs.netlify.app/flow-lock/): Coordinate a POST and a GET, track RxJS polling, block conflicting actions and guard form submissions.
 
 ## Documentazione in italiano
 
@@ -17,14 +17,16 @@
 - [Evitare il doppio invio](https://ngx-request-lock-docs.netlify.app/it/problem/): Quando basta un booleano e cosa gestire sul server.
 - [Interceptor e signal](https://ngx-request-lock-docs.netlify.app/it/architecture/): Dal clic su Salva allo sblocco del pulsante.
 - [Installazione](https://ngx-request-lock-docs.netlify.app/it/installation/): Configurare HttpClient e verificare i timeout.
-- [Esempi con i pulsanti](https://ngx-request-lock-docs.netlify.app/it/directive-usage/): Gestire il clic e mostrare il caricamento.
-- [Richieste concatenate](https://ngx-request-lock-docs.netlify.app/it/flow-lock/): Coordinare Salva e Ricarica con lo stesso ID.
+- [Esempi con i pulsanti](https://ngx-request-lock-docs.netlify.app/it/directive-usage/): Leggere i signal, usare injectRequestLock e bloccare gruppi di campi con ngxRequestLockGroup.
+- [Richieste concatenate](https://ngx-request-lock-docs.netlify.app/it/flow-lock/): Coordinare le azioni, seguire il polling RxJS e gestire gli invii con ngxRequestLockForm.
 
 ## Behavior
 
 - Use `event.context` or `createRequestLockContext(id)` to tag a request. The library keeps the ID in Angular’s HttpContext on the client.
 - `isPending(id)` returns a signal that is true while the active count is greater than zero. Completion, error and unsubscription each release the corresponding count.
-- After 10 seconds, the clicked button can unlock while a request is still active. The timer does not cancel requests or change the count.
+- A click locks buttons sharing the ID. By default the lock clears after 500 ms if no request starts. The 10-second deadline releases the shared lock without cancelling HTTP or changing the count. A native button's own [disabled] binding still applies.
+- Configure activationTimeout and maxLockDuration in provideRequestLock or per button. A null maximum removes the deadline. The pendingCount signal can remain positive after a deadline.
+- Use track(id) after retry to include pauses. Use lockWhenPending and isAnyPending(ids) for other IDs. A lockedSubmit handler must subscribe immediately using its HttpContext.
 - Button locking cannot deduplicate HTTP requests already sent or replace server-side idempotency.
 
 ## Source and package

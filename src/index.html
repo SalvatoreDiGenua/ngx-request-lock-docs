@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Apply the stored theme before the first paint, including prerendered pages.
+      (() => {
+        let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        try {
+          const saved = localStorage.getItem('ngx-request-lock-docs.theme');
+          if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+        } catch {
+          /* Keep the browser preference. */
+        }
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
     <title>ngx-request-lock | Disable buttons during Angular HTTP calls</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
