@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { retry, throwError } from 'rxjs';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { RequestLockDirective } from './request-lock';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { RequestLockDirective } from '../request-lock/request-lock';
 import { RequestLockGroupDirective } from './request-lock-group';
 
 @Component({

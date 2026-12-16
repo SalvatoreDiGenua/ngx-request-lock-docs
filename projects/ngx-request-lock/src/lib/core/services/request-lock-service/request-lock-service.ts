@@ -1,6 +1,9 @@
 import { OnDestroy, Service, Signal, computed } from '@angular/core';
 import { defer, finalize, MonoTypeOperatorFunction } from 'rxjs';
-import { LOCK_STATE, RequestLockState } from './request-lock-state';
+import {
+  LOCK_STATE,
+  RequestLockState,
+} from '../request-lock-state/request-lock-state';
 
 @Service()
 export class RequestLockService implements OnDestroy {

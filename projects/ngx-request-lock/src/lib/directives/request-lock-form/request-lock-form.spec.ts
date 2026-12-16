@@ -11,9 +11,9 @@ import {
 import { Component, signal, viewChildren } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { RequestLockFormDirective } from './request-lock-form';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { requestLockInterceptor } from '../core/interceptors/request-lock-interceptor';
-import { REQUEST_LOCK_ID } from '../core/tokens/request-lock-token';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { requestLockInterceptor } from '../../core/interceptors/request-lock-interceptor/request-lock-interceptor';
+import { REQUEST_LOCK_ID } from '../../core/tokens/request-lock-token';
 
 @Component({
   imports: [RequestLockFormDirective],

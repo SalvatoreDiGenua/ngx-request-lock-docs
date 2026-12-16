@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RequestLockGroupDirective } from 'ngx-request-lock';
-import { demoOperation } from '../examples/demo-operation';
+import { demoOperation } from '../../examples/demo-operation';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
-import { CalloutComponent } from '../../shared/ui/callout/callout';
-import { CodeExampleComponent } from '../../shared/ui/code-example/code-example';
-import { LinkCardComponent } from '../../shared/ui/link-card/link-card';
-import { SectionHeadingComponent } from '../../shared/ui/section-heading/section-heading';
+import { CalloutComponent } from '../../../shared/ui/callout/callout';
+import { CodeExampleComponent } from '../../../shared/ui/code-example/code-example';
+import { LinkCardComponent } from '../../../shared/ui/link-card/link-card';
+import { SectionHeadingComponent } from '../../../shared/ui/section-heading/section-heading';
 import {
   BasicDemo,
   DeleteDemo,
@@ -14,7 +14,7 @@ import {
   NativeClickDemo,
   PendingStateDemo,
   SaveDemo,
-} from '../examples/demos';
+} from '../../examples/demos';
 
 const NATIVE_CLICK_CODE = `import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';

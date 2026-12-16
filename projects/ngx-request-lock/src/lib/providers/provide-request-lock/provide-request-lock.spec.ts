@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRequestLock } from './provide-request-lock';
-import { REQUEST_LOCK_OPTIONS } from '../core/tokens/request-lock-options';
+import { REQUEST_LOCK_OPTIONS } from '../../core/tokens/request-lock-options/request-lock-options';
 describe('provideRequestLock', () => {
   it.each([0, -1, NaN, 0.5, 2147483648, Infinity])(
     'rejects invalid timer %s',

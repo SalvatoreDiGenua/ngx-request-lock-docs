@@ -9,8 +9,8 @@ import {
 } from '@angular/common/http';
 import { defer, Observable, of, Subject, throwError } from 'rxjs';
 import { requestLockInterceptor } from './request-lock-interceptor';
-import { RequestLockService } from '../services/request-lock-service';
-import { createRequestLockContext } from '../utils/create-request-lock-context';
+import { RequestLockService } from '../../services/request-lock-service/request-lock-service';
+import { createRequestLockContext } from '../../utils/create-request-lock-context/create-request-lock-context';
 
 function runInterceptor(
   req: HttpRequest<unknown>,

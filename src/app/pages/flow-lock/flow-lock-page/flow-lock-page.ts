@@ -6,12 +6,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { demoOperation } from '../examples/demo-operation';
+import { demoOperation } from '../../examples/demo-operation';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
-import { CalloutComponent } from '../../shared/ui/callout/callout';
-import { CodeExampleComponent } from '../../shared/ui/code-example/code-example';
-import { SectionHeadingComponent } from '../../shared/ui/section-heading/section-heading';
-import { FlowLockDemo, InFlightVariantDemo } from '../examples/demos';
+import { CalloutComponent } from '../../../shared/ui/callout/callout';
+import { CodeExampleComponent } from '../../../shared/ui/code-example/code-example';
+import { SectionHeadingComponent } from '../../../shared/ui/section-heading/section-heading';
+import { FlowLockDemo, InFlightVariantDemo } from '../../examples/demos';
 
 const FLOW_LOCK_CODE = `import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';

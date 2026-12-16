@@ -1,13 +1,13 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { requestLockInterceptor } from '../core/interceptors/request-lock-interceptor';
+import { requestLockInterceptor } from '../../core/interceptors/request-lock-interceptor/request-lock-interceptor';
 
 import {
   REQUEST_LOCK_OPTIONS,
   RequestLockOptions,
   resolveOptions,
-} from '../core/tokens/request-lock-options';
-export type { RequestLockOptions } from '../core/tokens/request-lock-options';
+} from '../../core/tokens/request-lock-options/request-lock-options';
+export type { RequestLockOptions } from '../../core/tokens/request-lock-options/request-lock-options';
 
 /**
  * Registers `HttpClient` configured with the functional `requestLockInterceptor`.

@@ -10,10 +10,10 @@ import {
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RequestLockDirective, RequestLockMouseEvent } from './request-lock';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { requestLockInterceptor } from '../core/interceptors/request-lock-interceptor';
-import { provideRequestLock } from '../providers/provide-request-lock';
-import { REQUEST_LOCK_ID } from '../core/tokens/request-lock-token';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { requestLockInterceptor } from '../../core/interceptors/request-lock-interceptor/request-lock-interceptor';
+import { provideRequestLock } from '../../providers/provide-request-lock/provide-request-lock';
+import { REQUEST_LOCK_ID } from '../../core/tokens/request-lock-token';
 
 @Component({
   imports: [RequestLockDirective],

@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { REQUEST_LOCK_ID } from '../tokens/request-lock-token';
+import { REQUEST_LOCK_ID } from '../../tokens/request-lock-token';
 
 /**
  * Creates an Angular `HttpContext` containing the `REQUEST_LOCK_ID` token.

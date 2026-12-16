@@ -8,8 +8,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { LOCK_STATE } from '../core/services/request-lock-state';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { LOCK_STATE } from '../../core/services/request-lock-state/request-lock-state';
 
 @Directive({
   selector: 'fieldset[ngxRequestLockGroup]',

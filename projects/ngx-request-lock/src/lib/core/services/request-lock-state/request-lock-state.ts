@@ -1,6 +1,6 @@
 import { signal, untracked } from '@angular/core';
 
-import type { RequestLockOptions } from '../tokens/request-lock-options';
+import type { RequestLockOptions } from '../../tokens/request-lock-options/request-lock-options';
 
 // Keep the UI coordination API out of the public package exports.
 export const LOCK_STATE = Symbol('RequestLockState');

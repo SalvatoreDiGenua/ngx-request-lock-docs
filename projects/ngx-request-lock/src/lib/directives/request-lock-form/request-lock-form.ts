@@ -7,9 +7,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { LOCK_STATE } from '../core/services/request-lock-state';
-import { createRequestLockContext } from '../core/utils/create-request-lock-context';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { LOCK_STATE } from '../../core/services/request-lock-state/request-lock-state';
+import { createRequestLockContext } from '../../core/utils/create-request-lock-context/create-request-lock-context';
 
 @Directive({
   selector: 'form[ngxRequestLockForm]',

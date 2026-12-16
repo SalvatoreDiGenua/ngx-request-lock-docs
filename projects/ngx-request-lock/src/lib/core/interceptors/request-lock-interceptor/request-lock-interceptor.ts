@@ -1,8 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { finalize } from 'rxjs/operators';
-import { REQUEST_LOCK_ID } from '../tokens/request-lock-token';
-import { RequestLockService } from '../services/request-lock-service';
+import { REQUEST_LOCK_ID } from '../../tokens/request-lock-token';
+import { RequestLockService } from '../../services/request-lock-service/request-lock-service';
 
 export const requestLockInterceptor: HttpInterceptorFn = (req, next) => {
   const trackingId = req.context.get(REQUEST_LOCK_ID);

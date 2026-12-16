@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { RequestLockService } from '../services/request-lock-service';
-import { REQUEST_LOCK_ID } from '../tokens/request-lock-token';
+import { RequestLockService } from '../../services/request-lock-service/request-lock-service';
+import { REQUEST_LOCK_ID } from '../../tokens/request-lock-token';
 import { injectRequestLock } from './inject-request-lock';
 
 @Component({

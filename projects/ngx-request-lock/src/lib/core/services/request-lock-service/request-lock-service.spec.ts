@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { defer, of, Subject, throwError, retry, timer, take } from 'rxjs';
-import { RequestLockDirective } from '../../directives/request-lock';
+import { RequestLockDirective } from '../../../directives/request-lock/request-lock';
 import { TestBed } from '@angular/core/testing';
 import { RequestLockService } from './request-lock-service';
 

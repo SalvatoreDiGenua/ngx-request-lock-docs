@@ -14,10 +14,10 @@ import { HttpContext } from '@angular/common/http';
 import {
   REQUEST_LOCK_OPTIONS,
   resolveOptions,
-} from '../core/tokens/request-lock-options';
-import { LOCK_STATE } from '../core/services/request-lock-state';
-import { RequestLockService } from '../core/services/request-lock-service';
-import { createRequestLockContext } from '../core/utils/create-request-lock-context';
+} from '../../core/tokens/request-lock-options/request-lock-options';
+import { LOCK_STATE } from '../../core/services/request-lock-state/request-lock-state';
+import { RequestLockService } from '../../core/services/request-lock-service/request-lock-service';
+import { createRequestLockContext } from '../../core/utils/create-request-lock-context/create-request-lock-context';
 
 /**
  * The `$event` of a `(click)` bound on the element that carries `ngxRequestLock`.

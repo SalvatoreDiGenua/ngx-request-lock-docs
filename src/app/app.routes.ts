@@ -44,7 +44,8 @@ const contentRoutes: Routes = [
   },
   {
     path: 'directive-usage',
-    loadComponent: () => import('./pages/directive-usage/directive-usage-page'),
+    loadComponent: () =>
+      import('./pages/directive-usage/directive-usage-page/directive-usage-page'),
     title: DIRECTIVE_USAGE_PAGE_SEO.title,
     data: {
       seo: DIRECTIVE_USAGE_PAGE_SEO,
@@ -52,7 +53,8 @@ const contentRoutes: Routes = [
   },
   {
     path: 'flow-lock',
-    loadComponent: () => import('./pages/flow-lock/flow-lock-page'),
+    loadComponent: () =>
+      import('./pages/flow-lock/flow-lock-page/flow-lock-page'),
     title: FLOW_LOCK_PAGE_SEO.title,
     data: {
       seo: FLOW_LOCK_PAGE_SEO,

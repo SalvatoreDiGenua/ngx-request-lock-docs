@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import en from '../../../../public/i18n/en.json';
-import italian from '../../../../public/i18n/it.json';
+import en from '../../../../../public/i18n/en.json';
+import italian from '../../../../../public/i18n/it.json';
 import { RequestLockService } from 'ngx-request-lock';
 import { RequestLockGroupDemo } from './directive-usage-page';
 
