@@ -1,18 +1,23 @@
 import {
   AfterViewInit,
+  DestroyRef,
   Directive,
   ElementRef,
   Renderer2,
+  booleanAttribute,
+  computed,
   effect,
   inject,
   input,
 } from '@angular/core';
 import { HttpContext } from '@angular/common/http';
+import {
+  REQUEST_LOCK_OPTIONS,
+  resolveOptions,
+} from '../core/tokens/request-lock-options';
+import { LOCK_STATE } from '../core/services/request-lock-state';
 import { RequestLockService } from '../core/services/request-lock-service';
 import { createRequestLockContext } from '../core/utils/create-request-lock-context';
-
-const MIN_TIMEOUT_MS = 500;
-const MAX_TIMEOUT_MS = 10_000;
 
 /**
  * The `$event` of a `(click)` bound on the element that carries `ngxRequestLock`.
@@ -49,88 +54,100 @@ export class RequestLockDirective implements AfterViewInit {
     },
   );
 
-  private readonly elementRef: ElementRef<HTMLElement> = inject(
-    ElementRef<HTMLElement>,
-  );
+  readonly activationTimeout = input<number>();
+  readonly maxLockDuration = input<number | null>();
+  private readonly defaults = inject(REQUEST_LOCK_OPTIONS);
+  readonly disabled = input<boolean | undefined, unknown>(undefined, {
+    transform: booleanAttribute,
+  });
+
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly renderer = inject(Renderer2);
-  private readonly trackingService = inject(RequestLockService);
+  private readonly state = inject(RequestLockService)[LOCK_STATE];
+  private readonly owner = Symbol();
+  readonly pendingCount = computed(() => this.state.count(this.requestId()));
+  readonly pending = computed(() => this.pendingCount() > 0);
+  context(): HttpContext {
+    return createRequestLockContext(this.requestId());
+  }
+
+  readonly lockWhenPending = input<readonly string[], readonly string[]>([], {
+    transform: (ids) => [...ids],
+  });
+  readonly locked = computed(() => {
+    const id = this.requestId();
+    return (
+      this.state.locked(id) ||
+      this.lockWhenPending().some(
+        (key) => key !== '' && key !== id && this.state.count(key) > 0,
+      )
+    );
+  });
+  private initiallyDisabled = false;
 
   protected isBlocked = false;
+  protected isClicked = false;
   protected button: HTMLButtonElement | null = null;
 
-  private timeouts: ReturnType<typeof setTimeout>[] = [];
-
-  private hasSeenPending = false;
-  protected isClicked = false;
-
   constructor() {
-    effect(() => {
-      const pending = this.trackingService.isPending(this.requestId())();
-
-      this.hasSeenPending ||= pending;
-
-      if (pending) {
-        this.lock();
-      } else {
-        this.unlock();
+    effect(() => this.syncButton());
+    effect((onCleanup) => {
+      const id = this.requestId();
+      onCleanup(() => this.state.cancelWait(id, this.owner));
+    });
+    inject(DestroyRef).onDestroy(() => {
+      if (this.isBlocked) {
+        this.isBlocked = false;
+        this.setBlockStatus();
       }
     });
   }
 
   public ngAfterViewInit(): void {
     this.button =
-      (this.elementRef.nativeElement.closest(
-        'button',
-      ) as HTMLButtonElement | null) ??
-      this.elementRef.nativeElement.querySelector('button');
+      this.element.closest('button') ?? this.element.querySelector('button');
+    this.initiallyDisabled = this.button?.disabled ?? false;
+    this.syncButton();
   }
 
   public onClick(event?: MouseEvent): void {
+    const id = this.requestId();
+    if (!this.state.hasActiveClick(id)) {
+      const options = resolveOptions(
+        {
+          activationTimeout: this.activationTimeout(),
+          maxLockDuration: this.maxLockDuration(),
+        },
+        this.defaults,
+      );
+      this.state.click(id, this.owner, options ?? this.defaults);
+    }
     this.isClicked = true;
-    this.lock();
+    this.syncButton();
 
-    this.cleanupTimeouts();
-    this.timeouts.push(
-      setTimeout(() => !this.hasSeenPending && this.unlock(), MIN_TIMEOUT_MS),
-      setTimeout(() => this.unlock(), MAX_TIMEOUT_MS),
-    );
-
-    // Host listeners run before the element's own (click) bindings.
     if (event) {
-      const id = this.requestId();
       Object.assign(event, {
         requestId: id,
-        context: createRequestLockContext(id),
+        context: this.context(),
       });
     }
   }
 
+  private syncButton(): void {
+    this.isBlocked = this.locked();
+    if (!this.isBlocked) this.isClicked = false;
+    this.setBlockStatus();
+  }
+
   protected setBlockStatus(): void {
-    if (!this.button) {
-      return;
+    const disabled = this.disabled() ?? this.initiallyDisabled;
+    if (this.button) {
+      this.renderer.setProperty(
+        this.button,
+        'disabled',
+        this.isBlocked || disabled,
+      );
     }
-
-    if (this.isBlocked) {
-      this.renderer.setAttribute(this.button, 'disabled', 'true');
-    } else {
-      this.renderer.removeAttribute(this.button, 'disabled');
-    }
-  }
-
-  private lock(): void {
-    this.isBlocked = true;
-    this.setBlockStatus();
-  }
-
-  private unlock(): void {
-    this.isBlocked = false;
-    this.isClicked = false;
-    this.setBlockStatus();
-    this.cleanupTimeouts();
-  }
-
-  private cleanupTimeouts(): void {
-    this.timeouts.forEach(clearTimeout);
-    this.timeouts = [];
   }
 }

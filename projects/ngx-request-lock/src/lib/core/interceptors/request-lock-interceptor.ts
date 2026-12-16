@@ -14,9 +14,11 @@ export const requestLockInterceptor: HttpInterceptorFn = (req, next) => {
   const trackingService = inject(RequestLockService);
   trackingService.start(trackingId);
 
-  return next(req).pipe(
-    finalize(() => {
-      trackingService.end(trackingId);
-    }),
-  );
+  // A downstream interceptor can throw before there is an Observable to finalize.
+  try {
+    return next(req).pipe(finalize(() => trackingService.end(trackingId)));
+  } catch (error) {
+    trackingService.end(trackingId);
+    throw error;
+  }
 };

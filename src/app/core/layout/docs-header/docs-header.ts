@@ -1,15 +1,16 @@
 import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ThemeSwitchComponent } from '../theme-switch/theme-switch';
 import { LanguageService } from '../../i18n/language.service';
 
 @Component({
   selector: 'ngx-docs-header',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, ThemeSwitchComponent],
   template: `
     <header class="sticky top-0 z-30 bg-white dark:bg-slate-900">
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6"
+        class="mx-auto flex max-w-7xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-4 py-3 md:px-6"
       >
         <div class="flex items-center gap-2">
           <button
@@ -50,7 +51,7 @@ import { LanguageService } from '../../i18n/language.service';
 
           <a
             [routerLink]="language.path('/')"
-            class="flex items-center gap-3 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950"
+            class="flex items-center gap-1.5 sm:gap-3 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950"
           >
             <!--
               Brand mark. Geometry mirrors public/favicon.svg exactly.
@@ -59,7 +60,7 @@ import { LanguageService } from '../../i18n/language.service';
             -->
             <svg
               viewBox="0 0 64 64"
-              class="h-6 w-6 shrink-0 sm:h-7 sm:w-7"
+              class="hidden size-6 shrink-0 min-[360px]:block sm:size-7"
               aria-hidden="true"
               focusable="false"
             >
@@ -112,7 +113,8 @@ import { LanguageService } from '../../i18n/language.service';
           </a>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+          <ngx-theme-switch />
           <button
             type="button"
             class="rounded-md border border-slate-400 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-sky-600 hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950 hover:cursor-pointer"

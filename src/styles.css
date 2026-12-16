@@ -4,9 +4,7 @@
 @import 'tailwindcss';
 
 /*
- * Class-based dark mode.
- * `dark:*` utilities activate whenever an ancestor has the `.dark` class,
- * OR when the browser prefers dark and the `.dark` class is not overridden.
+ * The pre-paint script and the header switch set .dark on the root.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -75,9 +73,13 @@
  */
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {

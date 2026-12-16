@@ -14,7 +14,51 @@
     "sectionGuide": "Guida",
     "sectionUsage": "Utilizzo"
   },
+  "groupDemo": {
+    "heading": "Bloccare un gruppo di campi durante una richiesta",
+    "text": "Importa <code>RequestLockGroupDirective</code> e <code>RequestLockDirective</code>. Assegna lo stesso <code>requestId</code> non vuoto al fieldset e al pulsante. Passa <code>event.context</code> alla richiesta di salvataggio. Il gruppo rispetta sia il blocco condiviso sia il proprio <code>[disabled]</code>. Se attivi <code>manageAriaBusy</code>, lascia che la direttiva gestisca da sola l’attributo <code>aria-busy</code>. Il valore segue il contatore anche dopo la scadenza del blocco. Se l’ID è vuoto, il gruppo resta disabilitato.",
+    "title": "Profilo",
+    "name": "Nome visualizzato",
+    "reference": "ID account",
+    "why": "Perché l’aiuto è attivo?",
+    "hint": "Il blocco del fieldset esclude la prima legenda. L’ID account resta disabilitato perché ha un attributo disabled proprio.",
+    "try": "Avvia il salvataggio simulato, prova a modificare il nome e poi concludi l’operazione. I dati restano nella pagina.",
+    "start": "Avvia salvataggio",
+    "end": "Concludi",
+    "busy": "Salvataggio…",
+    "idle": "Pronto"
+  },
+  "submitDemo": {
+    "title": "Evitare invii ripetuti del form",
+    "intro": "Applica <code>ngxRequestLockForm</code> al form e assegna un ID non vuoto. Un unico gestore <code>lockedSubmit</code> intercetta Invio, il clic e <code>requestSubmit()</code>. Sottoscrivi subito la richiesta con il contesto ricevuto, così anche gli altri form con lo stesso ID rilevano il salvataggio. Se l’ID è vuoto, il form ignora l’invio. Il blocco segue le richieste attive senza il timeout del clic.",
+    "name": "Nome visualizzato",
+    "try": "Premi Invio o Salva. Durante il salvataggio simulato prova a inviare di nuovo il form. Il numero di invii resta invariato finché non concludi l’operazione. I dati restano nella pagina.",
+    "start": "Salva",
+    "end": "Concludi",
+    "retry": "Prova requestSubmit()",
+    "count": "Invii",
+    "idle": "Pronto",
+    "busy": "Salvataggio…",
+    "limits": "Lascia il pulsante di invio senza <code>ngxRequestLock</code>. Il metodo nativo <code>form.submit()</code> salta l’evento di invio. Con Reactive Forms aggiornati a ogni modifica, usa <code>[invalid]=\"form.invalid || form.pending\"</code>. Per gli aggiornamenti differiti o la validazione asincrona, controlla la validità in <code>ngSubmit</code> come nell’esempio seguente. Angular Signal Forms offre già <code>submit()</code> e <code>submitting()</code>. Scegli un solo percorso di invio."
+  },
+  "advanced": {
+    "optionsTitle": "Configurare i tempi di blocco",
+    "options": "Definisci i valori predefiniti con <code>provideRequestLock()</code> o personalizzali sul singolo pulsante. Usa millisecondi interi da 1 a 2.147.483.647. <code>maxLockDuration</code> deve superare <code>activationTimeout</code> oppure valere <code>null</code>. Valori globali non validi causano un <code>RangeError</code>. Se la combinazione sul pulsante non è valida, la direttiva usa entrambi i valori globali. Il primo clic stabilisce i tempi per tutto il gruppo fino allo sblocco.",
+    "uploadTitle": "Mantenere il blocco durante il caricamento di un file",
+    "upload": "Passa <code>event.context</code> alla richiesta di caricamento. Usa <code>[maxLockDuration]=\"null\"</code> per eliminare la scadenza oppure <code>[maxLockDuration]=\"60000\"</code> per fissarla a un minuto. Resta attivo il tempo di attesa iniziale. Prevedi un comando di annullamento, perché una sottoscrizione che resta aperta può bloccare il pulsante a tempo indeterminato.",
+    "readTitle": "Leggere lo stato del blocco e il numero di richieste",
+    "read": "Con <code>#lock=\"requestLock\"</code> puoi leggere <code>locked()</code> già prima che parta la richiesta. <code>pending()</code> indica se ci sono operazioni in corso e <code>pendingCount()</code> le conta. Una richiesta può proseguire dopo la scadenza del blocco. Passa al gestore il nuovo <code>HttpContext</code> creato da <code>lock.context()</code>.",
+    "customTitle": "Collegare un controllo personalizzato",
+    "custom": "Chiama <code>injectRequestLock(id)</code> in un contesto di iniezione, per esempio quando inizializzi una proprietà del componente. Associa i signal agli input del controllo. La funzione osserva un ID fisso e non avvia timer. Chiama <code>context()</code> per ogni richiesta.",
+    "pollTitle": "Mantenere il blocco tra tentativi e controlli periodici",
+    "poll": "Applica <code>track(id)</code> all’Observable esterno dopo <code>retry</code>. Ogni sottoscrizione conta come una sola operazione, comprese le pause tra i tentativi. Il blocco si chiude al completamento, in caso di errore o quando annulli la sottoscrizione. Lascia il GET interno senza ID per contare la sequenza una volta sola. Se assegni lo stesso ID anche al GET, il conteggio sale temporaneamente a due.",
+    "multiTitle": "Evitare operazioni in conflitto",
+    "multi": "Passa il contesto di ogni clic alla relativa richiesta. <code>lockWhenPending</code> verifica le operazioni attive sugli altri ID anche dopo la scadenza dei rispettivi blocchi. Ignora l’ID del pulsante e le dipendenze indirette. Per cambiare le regole sostituisci l’array. Per una barra degli strumenti usa <code>locks.isAnyPending(['save', 'delete'])</code> su un’istanza di <code>RequestLockService</code>. Il segnale conserva gli ID forniti alla chiamata."
+  },
   "header": {
+    "darkMode": "Tema scuro",
+    "toLight": "Passa al tema chiaro",
+    "toDark": "Passa al tema scuro",
     "title": "ngx-request-lock",
     "subtitle": "Pulsanti e richieste HTTP in Angular",
     "languageSwitch": "EN: passa alla versione inglese",
@@ -78,7 +122,7 @@
     "hero": {
       "exampleTitle": "Disabilitare Salva durante un POST",
       "exampleLink": "Prova gli esempi con i pulsanti Angular",
-      "intro": "ngx-request-lock è una libreria Angular che disabilita un pulsante al primo clic. Passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code> per collegare il pulsante alla richiesta HTTP. La direttiva lo riabilita al termine della chiamata o dopo 10 secondi, se la risposta tarda ad arrivare.",
+      "intro": "ngx-request-lock è una libreria Angular che disabilita un pulsante al primo clic. Passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code> per collegare il pulsante alla richiesta HTTP. Per impostazione predefinita, la direttiva rimuove il blocco al termine della chiamata o dopo 10 secondi, se la risposta tarda ad arrivare.",
       "title": "Disabilitare i pulsanti durante le richieste HTTP"
     },
     "install": {
@@ -107,12 +151,12 @@
     },
     "scope": {
       "title": "La libreria elimina le richieste duplicate?",
-      "list": "<li>La direttiva limita i clic sul pulsante. Le richieste che arrivano a <code class=\"font-mono text-sm\">HttpClient</code> non vengono annullate, ritardate o accorpate.</li><li>Un’altra scheda o un invio da codice possono generare un secondo POST. Se l’operazione deve avvenire una volta sola, rendila idempotente sul server.</li><li>Dopo 10 secondi il pulsante premuto può riattivarsi mentre la chiamata prosegue. Leggi <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">come funzionano i timeout</a>.</li>"
+      "list": "<li>La direttiva limita i clic sul pulsante. Le richieste che arrivano a <code class=\"font-mono text-sm\">HttpClient</code> non vengono annullate, ritardate o accorpate.</li><li>Un’altra scheda o un invio da codice possono generare un secondo POST. Se l’operazione deve avvenire una volta sola, rendila idempotente sul server.</li><li>Con i valori predefiniti, dopo 10 secondi il pulsante premuto può riattivarsi mentre la chiamata prosegue. Leggi <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">come funzionano i timeout</a>.</li>"
     }
   },
   "architecture": {
     "heading": "Come funziona l’interceptor HTTP",
-    "intro": "Con ngx-request-lock, il pulsante si disabilita al clic. L’interceptor HTTP di Angular conta le richieste con lo stesso <code class=\"font-mono text-sm\">requestId</code>. Finché il contatore è maggiore di zero, il signal restituito da <code class=\"font-mono text-sm\">isPending(id)</code> vale true. Anche gli altri pulsanti con lo stesso ID si disabilitano.",
+    "intro": "Con ngx-request-lock, un clic blocca i pulsanti che condividono lo stesso <code class=\"font-mono text-sm\">requestId</code>. L’interceptor HTTP di Angular conta le richieste attive con quell’ID. Il signal restituito da <code class=\"font-mono text-sm\">isPending(id)</code> diventa true quando parte la prima richiesta e resta true finché non termina l’ultima.",
     "dataFlow": {
       "title": "Dal clic su Salva allo sblocco",
       "scenario": "Scegli quali richieste seguire",
@@ -150,7 +194,7 @@
       "text": "Un POST salva il profilo e un GET lo ricarica. Se avvii il GET nel callback <code class=\"font-mono text-sm\">next</code> del POST, prima che venga eseguito <code class=\"font-mono text-sm\">finalize</code>, il contatore passa da 1 a 2, torna a 1 e infine a 0. Se invece aspetti che torni a 0 prima di avviare il GET, i pulsanti possono riattivarsi tra le due chiamate. Anche in caso di errore o di annullamento della sottoscrizione, <code class=\"font-mono text-sm\">finalize</code> sottrae la richiesta dal conteggio.",
       "note": "Ogni chiamata a <code class=\"font-mono text-sm\">isPending(id)</code> crea un nuovo signal calcolato. Se l’ID è fisso, conserva il signal in una proprietà del componente e leggine il valore nel template."
     },
-    "timeouts": "<strong>Salva può riattivarsi mentre la richiesta è in corso?</strong> Sì. Dopo 10 secondi il pulsante premuto può riattivarsi anche se il signal vale ancora true. Il timer non annulla la chiamata e non azzera il contatore. Consulta i <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">due timeout di sicurezza</a>.",
+    "timeouts": "<strong>Salva può riattivarsi mentre la richiesta è in corso?</strong> Sì. Con i valori predefiniti, dopo 10 secondi tutti i pulsanti collegati possono riattivarsi anche se il signal vale ancora true. Il timer non annulla la chiamata e non azzera il contatore. Consulta i <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">due timeout di sicurezza</a>.",
     "buildingBlocks": {
       "title": "Quali API gestiscono il blocco?",
       "list": "<li><code class=\"font-mono text-sm\">provideRequestLock()</code> configura <code class=\"font-mono text-sm\">HttpClient</code> con l’interceptor funzionale.</li><li><code class=\"font-mono text-sm\">RequestLockDirective</code> aggiunge <code class=\"font-mono text-sm\">requestId</code> e <code class=\"font-mono text-sm\">context</code> all’evento di clic sull’elemento con <code class=\"font-mono text-sm\">[ngxRequestLock]</code> e modifica l’attributo <code class=\"font-mono text-sm\">disabled</code> del pulsante.</li><li><code class=\"font-mono text-sm\">createRequestLockContext(id)</code> crea un <code class=\"font-mono text-sm\">HttpContext</code> quando hai già un ID e non usi l’evento di clic.</li><li><code class=\"font-mono text-sm\">requestLockInterceptor</code> legge il token <code class=\"font-mono text-sm\">REQUEST_LOCK_ID</code>. Se manca l’ID, inoltra la richiesta senza contarla.</li><li><code class=\"font-mono text-sm\">RequestLockService</code> mantiene un contatore per ogni ID. I componenti possono leggere <code class=\"font-mono text-sm\">isPending(id)</code> per mostrare un indicatore di caricamento.</li>"
@@ -192,13 +236,13 @@
     },
     "lifecycle": {
       "title": "Quando si riattiva il pulsante?",
-      "text": "La direttiva riabilita il pulsante quando termina l’ultima chiamata associata all’ID. I timer di sicurezza agiscono sul pulsante premuto.",
-      "steps": "<li>Il clic disabilita subito il pulsante.</li><li>L’interceptor conta le chiamate attive per quell’ID. Quando una richiesta termina, anche per errore o annullamento della sottoscrizione, <code class=\"font-mono text-sm\">finalize</code> aggiorna il conteggio.</li><li>Quando il contatore torna a zero, il signal vale false e la direttiva riabilita il pulsante.</li>"
+      "text": "I pulsanti con lo stesso ID condividono il blocco. Se aggiungi un pulsante durante l’operazione, la direttiva applica subito il blocco in corso.",
+      "steps": "<li>Il clic disabilita subito il pulsante.</li><li>L’interceptor conta le chiamate attive per quell’ID. Quando una richiesta termina, anche per errore o annullamento della sottoscrizione, <code class=\"font-mono text-sm\">finalize</code> aggiorna il conteggio.</li><li>Quando il contatore torna a zero, il signal vale false e la direttiva rimuove il blocco.</li>"
     },
     "safety": {
       "title": "Come funzionano i timeout di sicurezza?",
-      "text": "Entrambi i timer partono al clic. Nessuno dei due interrompe la richiesta o modifica il contatore.",
-      "bullets": "<li>Dopo <strong>500 ms</strong> il pulsante si riattiva se questa istanza della direttiva non ha mai rilevato richieste in corso. Se ti aspettavi un blocco più lungo, controlla l’interceptor e <code class=\"font-mono text-sm\">event.context</code>.</li><li>Dopo <strong>10 secondi</strong> il pulsante premuto si riattiva anche se la richiesta è ancora in corso. Gli altri pulsanti con lo stesso ID possono restare disabilitati.</li>"
+      "text": "Con le impostazioni predefinite, il primo clic avvia due timer per tutto il gruppo. Le richieste avviate senza un clic non hanno una scadenza di sicurezza.",
+      "bullets": "<li>Dopo <strong>500 ms</strong> il blocco si disattiva se dal clic non è partita alcuna richiesta. Se ti aspettavi un blocco più lungo, controlla l’interceptor e <code class=\"font-mono text-sm\">event.context</code>.</li><li>Dopo <strong>10 secondi</strong> la direttiva rimuove il blocco da tutti i pulsanti con lo stesso ID, anche se la richiesta è ancora in corso.</li><li>Applica <code>[disabled]=\"form.invalid\"</code> e <code>ngxRequestLock</code> allo stesso pulsante HTML. Se il form non è valido, il pulsante resta disabilitato.</li>"
     },
     "fullExample": {
       "title": "Verificare la configurazione con un GET",
@@ -256,7 +300,7 @@
   },
   "directiveUsage": {
     "heading": "Disabilitare un pulsante al clic",
-    "intro": "Aggiungi <code class=\"font-mono text-sm\">ngxRequestLock</code> al pulsante e passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code>. La direttiva collega il clic alla richiesta HTTP e riabilita il pulsante al termine della chiamata o allo scadere del <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">timeout di 10 secondi</a>. Prova gli esempi oppure scopri come <a class=\"underline underline-offset-2\" href=\"/it/flow-lock/\">coordinare più pulsanti</a>.",
+    "intro": "Aggiungi <code class=\"font-mono text-sm\">ngxRequestLock</code> al pulsante e passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code>. La direttiva collega il clic alla richiesta HTTP e riabilita il pulsante al termine della chiamata o allo scadere del <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">timeout predefinito di 10 secondi</a>. Prova gli esempi oppure scopri come <a class=\"underline underline-offset-2\" href=\"/it/flow-lock/\">coordinare più pulsanti</a>. Puoi anche <a class=\"underline\" href=\"/it/directive-usage/#read\">leggere i signal</a> o <a class=\"underline\" href=\"/it/directive-usage/#group\">bloccare un gruppo di campi</a>.",
     "nativeClick": {
       "title": "Passare il contesto con $event",
       "text": "Applica <code class=\"font-mono text-sm\">(click)</code> e <code class=\"font-mono text-sm\">ngxRequestLock</code> allo stesso elemento. La direttiva aggiunge all’evento l’ID della richiesta e un <code class=\"font-mono text-sm\">HttpContext</code> pronto all’uso.",
@@ -274,9 +318,9 @@
     "formNote": "Il blocco riguarda solo il pulsante. Per gestire anche il tasto Invio e gli invii da codice, controlla nel gestore se il modulo è valido e se ci sono richieste in corso. Vedi <a class=\"underline underline-offset-2\" href=\"/it/flow-lock/#form-refresh\">il modulo con ID condiviso</a>.",
     "pending": {
       "title": "Mostrare il caricamento sul pulsante",
-      "text": "Leggi il signal restituito da <code class=\"font-mono text-sm\">RequestLockService.isPending(id)</code> per cambiare l’etichetta da Salva a Salvataggio… finché la richiesta HTTP è attiva.",
-      "bullets": "<li><code class=\"font-mono text-sm\">viewChild.required(RequestLockDirective)</code> individua la direttiva sul pulsante.</li><li>Leggi l’ID con <code class=\"font-mono text-sm\">lock().requestId()</code>. Il servizio restituisce un signal, quindi usa <code class=\"font-mono text-sm\">()</code> dentro <code class=\"font-mono text-sm\">computed</code> per leggerne il valore.</li><li>Usa <code class=\"font-mono text-sm\">@if</code> per cambiare l’etichetta e <code class=\"font-mono text-sm\">[attr.aria-busy]</code> per comunicare lo stato alle tecnologie assistive.</li>",
-      "tip": "Se la richiesta dura più di 10 secondi, il pulsante può riattivarsi mentre l’etichetta indica ancora che il salvataggio è in corso."
+      "text": "Leggi <code>lock.pending()</code> nel template per passare da Salva a Salvataggio… finché la richiesta è attiva.",
+      "bullets": "<li>Con <code>#lock=\"requestLock\"</code> accedi alla direttiva dal pulsante.</li><li>Usa <code>@if</code> per cambiare l’etichetta e <code>[attr.aria-busy]</code> per comunicare lo stato alle tecnologie assistive.</li><li>Fuori dal template, puoi osservare lo stesso ID con <code>RequestLockService.isPending(id)</code>.</li>",
+      "tip": "Se la richiesta supera la durata massima del blocco, il pulsante può riattivarsi mentre l’etichetta indica ancora che il salvataggio è in corso."
     },
     "custom": {
       "title": "Aggiungere uno spinner alla direttiva",
@@ -293,16 +337,17 @@
   },
   "flowLock": {
     "heading": "Concatenare richieste HTTP in Angular",
-    "intro": "Per tenere disabilitati Salva e Ricarica durante il salvataggio e la rilettura dei dati, assegna lo stesso <code class=\"font-mono text-sm\">requestId</code> ai due pulsanti. Passa quell’ID a <code class=\"font-mono text-sm\">createRequestLockContext()</code> sia per il POST sia per il GET. Per una sola richiesta, vedi <a class=\"underline underline-offset-2\" href=\"/it/directive-usage/\">l’esempio con un pulsante</a>.",
+    "intro": "Per tenere disabilitati Salva e Ricarica durante il salvataggio e la rilettura dei dati, assegna lo stesso <code class=\"font-mono text-sm\">requestId</code> ai due pulsanti. Passa quell’ID a <code class=\"font-mono text-sm\">createRequestLockContext()</code> sia per il POST sia per il GET. Per una sola richiesta, vedi <a class=\"underline underline-offset-2\" href=\"/it/directive-usage/\">l’esempio con un pulsante</a>. Vai agli esempi di <a class=\"underline\" href=\"/it/flow-lock/#poll\">polling</a>, <a class=\"underline\" href=\"/it/flow-lock/#multi\">azioni in conflitto</a> e <a class=\"underline\" href=\"/it/flow-lock/#locked-submit\">invio di un form</a>.",
     "sharedFlow": {
       "title": "Condividere un ID tra più pulsanti",
       "text": "Il POST salva il record. Il callback <code class=\"font-mono text-sm\">next</code> avvia il GET prima che il POST termini, così il contatore non scende a zero tra le due chiamate.",
       "tip": "Mantieni lo stesso ID per tutta l’operazione. Assegna ID diversi alle azioni indipendenti, così il salvataggio di una riga non blocca le altre.",
-      "bullets": "<li>Usa <code class=\"font-mono text-sm\">[requestId]</code> su entrambi i pulsanti e passa lo stesso ID a ciascuna richiesta.</li><li>L’interceptor conta le sottoscrizioni attive. Quando una richiesta termina, fallisce o viene annullata, il contatore diminuisce di uno.</li><li>Dopo 10 secondi il pulsante premuto può riattivarsi mentre l’altro resta disabilitato. <a class=\"underline underline-offset-2\" href=\"/it/architecture/#data-flow\">Segui le due chiamate nel diagramma</a>.</li>"
+      "bullets": "<li>Usa <code class=\"font-mono text-sm\">[requestId]</code> su entrambi i pulsanti e passa lo stesso ID a ciascuna richiesta.</li><li>L’interceptor conta le sottoscrizioni attive. Quando una richiesta termina, fallisce o viene annullata, il contatore diminuisce di uno.</li><li>Con i valori predefiniti, dopo 10 secondi la direttiva rimuove il blocco da entrambi i pulsanti. Il contatore continua a seguire le richieste attive. <a class=\"underline underline-offset-2\" href=\"/it/architecture/#data-flow\">Segui le due chiamate nel diagramma</a>.</li>"
     },
     "formRefresh": {
       "title": "Inviare un modulo e rileggere il record",
-      "text": "Usa <code class=\"font-mono text-sm\">(ngSubmit)</code> per gestire sia il tasto Invio sia il clic. Controlla <code class=\"font-mono text-sm\">form.invalid</code> e <code class=\"font-mono text-sm\">pending()</code> nel gestore e sul pulsante Salva. Ricarica usa la direttiva con lo stesso ID. Il GET legge il record usando l’identificativo restituito dal POST."
+      "text": "Usa <code class=\"font-mono text-sm\">(ngSubmit)</code> per gestire sia il tasto Invio sia il clic. Controlla <code class=\"font-mono text-sm\">form.invalid</code>, <code>form.pending</code> e <code class=\"font-mono text-sm\">pending()</code> nel gestore e sul pulsante Salva. Ricarica usa la direttiva con lo stesso ID. Il GET legge il record usando l’identificativo restituito dal POST.",
+      "deferred": "Con <code>updateOn: 'submit'</code>, usa <code>[disabled]=\"pending()\"</code> su Salva. Un campo obbligatorio inizialmente vuoto può risultare ancora non valido dopo la digitazione. Lascia disponibile il primo invio per consentire ad Angular di aggiornare i valori. Mantieni tutti e tre i controlli in <code>ngSubmit</code>. Se la validazione asincrona è ancora in corso, ripeti l’invio quando il form è valido."
     },
     "inFlight": {
       "title": "Mostrare il caricamento su un pannello",

@@ -11,7 +11,22 @@ Angular HTTP requests, button loading state and shared request flows with `ngx-r
 
 This repository contains the `ngx-request-lock` Angular library and its bilingual documentation site. The guides explain how to disable buttons during selected `HttpClient` requests, limit repeat clicks and coordinate related actions with a shared `requestId`.
 
-The directive has an unconditional 10-second safety unlock. It can release a button before a slow request ends; server-side idempotency is still needed for operations that must never run twice.
+Buttons with the same `requestId` share a lock from the first click, including buttons mounted later. By default, if no request starts within 500 ms, the lock clears. At 10 seconds the group releases its lock even if HTTP is still pending. Server-side idempotency is still needed for operations that must never run twice.
+
+## New in 2.0.0 · Novità della versione 2.0.0
+
+See the [library README](projects/ngx-request-lock/README.md#controls-and-flows) for examples and the [changelog](CHANGELOG.md) for the changes in 2.0.0.
+
+Trovi gli esempi nel [README della libreria](projects/ngx-request-lock/README.md#guida-rapida-in-italiano) e le modifiche della versione 2.0.0 nel [changelog](CHANGELOG.md).
+
+| API                                    | English                                                               | Italiano                                                                        |
+| -------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `provideRequestLock(options)`          | Tune the activation window and click deadline globally or per button. | Configura i tempi di attesa e di sblocco per l’app o per un pulsante.           |
+| `injectRequestLock(id)`                | Give a custom control a pending signal, count and HTTP context.       | Leggi stato e conteggio e crea il contesto HTTP in un controllo personalizzato. |
+| `track(id)`                            | Keep one operation active across retries and polling delays.          | Segui una sequenza RxJS anche nelle pause fra i tentativi.                      |
+| `lockWhenPending`, `isAnyPending(ids)` | Prevent conflicting actions, such as Save and Delete.                 | Evita conflitti fra azioni come Salva ed Elimina.                               |
+| `ngxRequestLockGroup`                  | Disable a native fieldset while preserving individual control states. | Blocca un gruppo di campi rispettando lo stato dei singoli controlli.           |
+| `ngxRequestLockForm`                   | Handle Enter, click and `requestSubmit()` through one output.         | Gestisci Invio, clic e `requestSubmit()` con un solo evento.                    |
 
 ## Documentation guides
 
@@ -26,6 +41,10 @@ English pages use the root URL; Italian pages use `/it/`. The language switch op
 | Button examples | [Disable buttons during HTTP](https://ngx-request-lock-docs.netlify.app/directive-usage/) | [Disabilitare i pulsanti](https://ngx-request-lock-docs.netlify.app/it/directive-usage/)     |
 | Shared flows    | [Coordinate HTTP flows](https://ngx-request-lock-docs.netlify.app/flow-lock/)             | [Coordinare le richieste HTTP](https://ngx-request-lock-docs.netlify.app/it/flow-lock/)      |
 
+The header switch starts with the system theme and remembers your choice when storage is available. Try the fieldset and form demos without sending any data. Start a save, try again while it is active and finish it manually.
+
+Il selettore in alto usa inizialmente il tema di sistema e ricorda la scelta se il browser consente il salvataggio. Per provare le demo del gruppo di campi e del form, avvia un salvataggio, riprova mentre è in corso e concludilo manualmente. I dati restano nella pagina.
+
 The site includes interactive examples, copyable code with syntax highlighting and a responsive request-flow diagram. Documentation routes are prerendered in both languages. Each page has localized metadata, a canonical URL and language alternates. Unknown URLs render a localized 404 page with `noindex`.
 
 ## How the library works
@@ -35,7 +54,7 @@ The site includes interactive examples, copyable code with syntax highlighting a
 3. `requestLockInterceptor` reads `REQUEST_LOCK_ID`, increments the pending counter and decrements it through `finalize` on completion, error or unsubscription.
 4. `RequestLockService.isPending(id)` exposes a boolean signal. Directives sharing the ID observe the same pending state; applications can use it for loading labels, spinners and `aria-busy`.
 
-`HttpContext` is client-side Angular metadata; it is not sent to the server. The directive updates the native `disabled` attribute of its target button. Custom panel states or spinners require application bindings. Safety timeouts are described in the [library README](projects/ngx-request-lock/README.md#request-lifecycle-and-safety-timeouts).
+`HttpContext` stays on the client. Put `[disabled]="form.invalid"` and `ngxRequestLock` on the same native button to keep it disabled whenever the form is invalid. The [library README](projects/ngx-request-lock/README.md#request-lifecycle-and-safety-timeouts) explains how click deadlines interact with pending requests and application state.
 
 ## Install the library
 
@@ -70,6 +89,7 @@ The TypeScript path mapping resolves `ngx-request-lock` directly to `projects/ng
 
 ```bash
 npm run lint
+npx ng test ngx-request-lock-docs --watch=false
 npm run build
 npm run check:seo
 ```

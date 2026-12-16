@@ -7,7 +7,7 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@angular/common/http';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { defer, Observable, of, Subject, throwError } from 'rxjs';
 import { requestLockInterceptor } from './request-lock-interceptor';
 import { RequestLockService } from '../services/request-lock-service';
 import { createRequestLockContext } from '../utils/create-request-lock-context';
@@ -65,6 +65,47 @@ describe('requestLockInterceptor', () => {
     expect(service.isPending('flow-a')()).toBe(false);
   });
 
+  it('balances nested counts even when the next interceptor throws before returning', () => {
+    const req = new HttpRequest('GET', '/api/throw', {
+      context: createRequestLockContext('x'),
+    });
+    const failure = Error('next');
+    const run = () =>
+      runInterceptor(req, () => {
+        throw failure;
+      });
+    const count = service.pendingCount('x');
+    service.start('x');
+    expect(run).toThrow(failure);
+    expect(count()).toBe(1);
+    const start = vi.spyOn(service, 'start'),
+      end = vi.spyOn(service, 'end');
+    const error = vi.fn();
+    defer(run).pipe(service.track('x')).subscribe({ error });
+    expect(error.mock.calls[0][0]).toBe(failure);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(end).toHaveBeenCalledTimes(2);
+    expect(count()).toBe(1);
+    service.end('x');
+    expect(count()).toBe(0);
+  });
+  it('counts an outer operation and its HTTP call independently', () => {
+    const count = service.pendingCount('x'),
+      trace: number[] = [];
+    const req = new HttpRequest('GET', '/api/nested', {
+      context: createRequestLockContext('x'),
+    });
+    const outer = new Observable<void>((subscriber) => {
+      trace.push(count());
+      runInterceptor(req, () => of(new HttpResponse())).subscribe(() =>
+        trace.push(count()),
+      );
+      trace.push(count());
+      subscriber.complete();
+    });
+    outer.pipe(service.track('x')).subscribe();
+    expect([...trace, count()]).toEqual([1, 2, 1, 0]);
+  });
   it('calls end on error paths', () => {
     const startSpy = vi.spyOn(service, 'start');
     const endSpy = vi.spyOn(service, 'end');
