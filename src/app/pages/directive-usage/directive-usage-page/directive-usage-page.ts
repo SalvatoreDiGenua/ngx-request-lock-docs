@@ -494,7 +494,9 @@ export class RequestLockGroupDemo {
       />
 
       <section
-        class="my-6 rounded-lg border border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/40"
+        id="save-demo"
+        tabindex="-1"
+        class="my-6 scroll-mt-24 rounded-lg border border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/40"
         role="group"
         [attr.aria-label]="t('shared.liveDemoAriaLabel')"
       >
@@ -503,6 +505,7 @@ export class RequestLockGroupDemo {
         >
           {{ t('shared.liveDemo') }}
         </p>
+        <p class="mb-3 text-sm">{{ t('directiveUsage.saveTry') }}</p>
         <ngx-save-demo />
       </section>
 

@@ -47,29 +47,15 @@ export class SaveButton {
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a
               [routerLink]="language.path('/installation')"
-              class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:bg-sky-700 dark:hover:bg-sky-800 dark:focus-visible:outline-sky-300"
+              class="docs-entry"
+              >{{ t('nav.installation') }}</a
             >
-              <span>{{ t('nav.installation') }}</span>
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </a>
             <a
-              [routerLink]="language.path('/architecture')"
-              class="inline-flex min-h-11 items-center rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 underline underline-offset-4 transition-colors hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:text-slate-100 dark:hover:text-sky-300 dark:focus-visible:outline-sky-300"
+              [routerLink]="language.path('/')"
+              fragment="api"
+              class="docs-entry"
+              >{{ t('nav.api') }}</a
             >
-              <span>{{ t('nav.architecture') }}</span>
-            </a>
           </div>
 
           <div class="docs-home-example">
@@ -78,20 +64,51 @@ export class SaveButton {
             >
               {{ t('home.hero.exampleTitle') }}
             </h2>
+            <p
+              class="mt-2 text-sm text-slate-600 dark:text-slate-400"
+              [innerHTML]="t('home.install.note')"
+            ></p>
+            <a
+              [routerLink]="language.path('/directive-usage')"
+              fragment="save-demo"
+              class="mt-2 inline-block text-sm font-semibold text-sky-900 underline underline-offset-4 hover:text-sky-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:text-sky-300 dark:hover:text-sky-200 dark:focus-visible:outline-sky-300"
+              >{{ t('home.hero.exampleLink') }}</a
+            >
             <ngx-code-block
               [code]="heroCode"
               language="typescript"
               [lineNumbers]="false"
             />
-            <a
-              [routerLink]="language.path('/directive-usage')"
-              class="text-sm font-semibold text-sky-900 underline underline-offset-4 hover:text-sky-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:text-sky-300 dark:hover:text-sky-200 dark:focus-visible:outline-sky-300"
-              >{{ t('home.hero.exampleLink') }}</a
-            >
           </div>
         </div>
       </header>
 
+      <section aria-labelledby="api" class="mb-12">
+        <h2
+          id="api"
+          tabindex="-1"
+          class="mb-4 scroll-mt-24 text-2xl font-semibold"
+        >
+          {{ t('nav.api') }}
+        </h2>
+        <dl class="divide-y divide-slate-300 dark:divide-slate-700">
+          @for (group of apiGroups; track group.title) {
+            <div class="grid gap-2 py-3 lg:grid-cols-[12rem_1fr]">
+              <dt class="text-sm font-semibold py-2">{{ t(group.title) }}</dt>
+              <dd class="flex flex-wrap gap-x-5 gap-y-1">
+                @for (entry of group.entries; track entry.symbol) {
+                  <a
+                    [routerLink]="language.path(entry.route)"
+                    [fragment]="entry.anchor"
+                    class="py-2 font-mono text-sm text-sky-800 underline underline-offset-4 hover:text-sky-950 dark:text-sky-300 dark:hover:text-sky-100"
+                    >{{ entry.symbol }}</a
+                  >
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
       <section class="mb-12">
         <div class="mb-4 flex items-center justify-between">
           <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
@@ -105,11 +122,6 @@ export class SaveButton {
             [lineNumbers]="false"
           />
         </div>
-
-        <p
-          class="mt-2 text-sm text-slate-600 dark:text-slate-400"
-          [innerHTML]="t('home.install.note')"
-        ></p>
       </section>
 
       <section>
@@ -155,5 +167,62 @@ export class SaveButton {
 })
 export default class HomePage {
   protected readonly language = inject(LanguageService);
+  protected readonly apiGroups = [
+    {
+      title: 'home.api.setup',
+      entries: [
+        {
+          symbol: 'provideRequestLock',
+          route: '/installation',
+          anchor: 'provider',
+        },
+        {
+          symbol: 'createRequestLockContext',
+          route: '/installation',
+          anchor: 'request-context',
+        },
+      ],
+    },
+    {
+      title: 'home.api.controls',
+      entries: [
+        {
+          symbol: 'ngxRequestLock',
+          route: '/installation',
+          anchor: 'directive',
+        },
+        {
+          symbol: 'injectRequestLock',
+          route: '/directive-usage',
+          anchor: 'custom',
+        },
+        {
+          symbol: 'ngxRequestLockGroup',
+          route: '/directive-usage',
+          anchor: 'group',
+        },
+        {
+          symbol: 'ngxRequestLockForm',
+          route: '/flow-lock',
+          anchor: 'locked-submit',
+        },
+      ],
+    },
+    {
+      title: 'home.api.state',
+      entries: ['locked()', 'pending()', 'pendingCount()', 'context()'].map(
+        (symbol) => ({ symbol, route: '/directive-usage', anchor: 'read' }),
+      ),
+    },
+    {
+      title: 'home.api.flows',
+      entries: [
+        { symbol: 'requestId', route: '/flow-lock', anchor: 'shared-id' },
+        { symbol: 'track()', route: '/flow-lock', anchor: 'poll' },
+        { symbol: 'lockWhenPending', route: '/flow-lock', anchor: 'multi' },
+        { symbol: 'isAnyPending()', route: '/flow-lock', anchor: 'multi' },
+      ],
+    },
+  ];
   protected readonly heroCode = HERO_CODE;
 }

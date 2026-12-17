@@ -119,11 +119,6 @@ import { highlightToHtml, normalizeLanguage } from './shiki-highlighter';
       >
         <span class="font-medium">{{ displayLanguage() }}</span>
         <div class="flex items-center gap-3">
-          @if (copyFailed()) {
-            <span role="status" class="text-sm text-amber-200">{{
-              'common.copyFailed' | transloco
-            }}</span>
-          }
           <button
             type="button"
             class="inline-flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
@@ -171,6 +166,28 @@ import { highlightToHtml, normalizeLanguage } from './shiki-highlighter';
         </div>
       </figcaption>
 
+      @if (copyFailed()) {
+        <div class="bg-slate-800 px-4 pb-4 text-sm">
+          <p role="status" class="mb-2 text-amber-200">
+            {{ 'common.copyFailed' | transloco }}
+          </p>
+          <button
+            type="button"
+            class="mb-2 underline underline-offset-4 focus-visible:outline-sky-300"
+            (click)="source.focus(); source.select()"
+          >
+            {{ 'common.selectCode' | transloco }}
+          </button>
+          <textarea
+            #source
+            readonly
+            [attr.aria-label]="'common.sourceCode' | transloco"
+            [value]="code()"
+            rows="5"
+            class="block w-full rounded-md bg-slate-950 p-3 font-mono text-slate-100 focus-visible:outline-sky-300"
+          ></textarea>
+        </div>
+      }
       <div
         class="code-body"
         [class.is-collapsed]="isLong() && !expanded()"
@@ -181,9 +198,9 @@ import { highlightToHtml, normalizeLanguage } from './shiki-highlighter';
         } @else {
           <pre
             tabindex="0"
-            class="overflow-x-auto px-6 py-5 text-sm leading-relaxed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-300"
+            class="overflow-x-auto px-6 py-5 text-sm leading-[1.7] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-300"
             [class.line-numbers]="lineNumbers()"
-          ><code>@for (line of codeLines(); track $index) {<span class="line">{{ line }}</span>}</code></pre>
+          ><code>@for (line of codeLines(); track $index) {<span class="line">{{ line }}</span>{{ $last ? '' : newline }}}</code></pre>
         }
       </div>
 
@@ -211,6 +228,8 @@ export class CodeBlockComponent {
   protected readonly copied = signal(false);
   protected readonly copyFailed = signal(false);
   protected readonly highlightedHtml = signal<SafeHtml | null>(null);
+  // Keep the prerendered line breaks identical to Shiki so anchors stay in place.
+  protected readonly newline = '\n';
   protected readonly codeLines = computed(() => this.code().split('\n'));
   protected readonly isLong = computed(() => this.codeLines().length > 18);
   protected readonly expanded = signal(false);
@@ -268,6 +287,8 @@ export class CodeBlockComponent {
       this.copyFailed.set(false);
       setTimeout(() => this.copied.set(false), 1500);
     } catch {
+      this.copied.set(false);
+      this.expanded.set(true);
       this.copyFailed.set(true);
     }
   }

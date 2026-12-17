@@ -12,6 +12,7 @@
     "directiveUsage": "Esempi con i pulsanti",
     "flowLock": "Richieste HTTP concatenate",
     "sectionGuide": "Guida",
+    "api": "Indice API",
     "sectionUsage": "Utilizzo"
   },
   "groupDemo": {
@@ -84,7 +85,9 @@
     "copy": "Copia",
     "copied": "Copiato",
     "copyAriaLabel": "Copia il codice negli appunti",
-    "copyFailed": "Copia non disponibile",
+    "copyFailed": "Copia automatica non disponibile. Seleziona il codice e usa il comando Copia del dispositivo.",
+    "selectCode": "Seleziona tutto il codice",
+    "sourceCode": "Codice sorgente",
     "showFullCode": "Mostra l’esempio completo",
     "collapseCode": "Riduci l’esempio",
     "placeholder": "Contenuto in arrivo"
@@ -96,6 +99,12 @@
     "warning": "Attenzione"
   },
   "home": {
+    "api": {
+      "setup": "Configurazione",
+      "controls": "Pulsanti e form",
+      "state": "Stato della richiesta",
+      "flows": "Richieste correlate"
+    },
     "badge": "Senza Zone.js · Signal",
     "cards": {
       "problem": {
@@ -121,7 +130,7 @@
     },
     "hero": {
       "exampleTitle": "Disabilitare Salva durante un POST",
-      "exampleLink": "Prova gli esempi con i pulsanti Angular",
+      "exampleLink": "Prova il doppio clic su Salva",
       "intro": "ngx-request-lock è una libreria Angular che disabilita un pulsante al primo clic. Passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code> per collegare il pulsante alla richiesta HTTP. Per impostazione predefinita, la direttiva rimuove il blocco al termine della chiamata o dopo 10 secondi, se la risposta tarda ad arrivare.",
       "title": "Disabilitare i pulsanti durante le richieste HTTP"
     },
@@ -301,6 +310,7 @@
   "directiveUsage": {
     "heading": "Disabilitare un pulsante al clic",
     "intro": "Aggiungi <code class=\"font-mono text-sm\">ngxRequestLock</code> al pulsante e passa <code class=\"font-mono text-sm\">event.context</code> a <code class=\"font-mono text-sm\">HttpClient</code>. La direttiva collega il clic alla richiesta HTTP e riabilita il pulsante al termine della chiamata o allo scadere del <a class=\"underline underline-offset-2\" href=\"/it/installation/#safety-timeouts\">timeout predefinito di 10 secondi</a>. Prova gli esempi oppure scopri come <a class=\"underline underline-offset-2\" href=\"/it/flow-lock/\">coordinare più pulsanti</a>. Puoi anche <a class=\"underline\" href=\"/it/directive-usage/#read\">leggere i signal</a> o <a class=\"underline\" href=\"/it/directive-usage/#group\">bloccare un gruppo di campi</a>.",
+    "saveTry": "Premi Salva due volte di seguito. Finché la richiesta è in corso, il pulsante resta disabilitato e il secondo clic non avvia un altro salvataggio.",
     "nativeClick": {
       "title": "Passare il contesto con $event",
       "text": "Applica <code class=\"font-mono text-sm\">(click)</code> e <code class=\"font-mono text-sm\">ngxRequestLock</code> allo stesso elemento. La direttiva aggiunge all’evento l’ID della richiesta e un <code class=\"font-mono text-sm\">HttpContext</code> pronto all’uso.",
