@@ -74,7 +74,6 @@
 @layer base {
   html {
     color-scheme: light;
-    scroll-behavior: smooth;
     overflow-x: clip;
   }
 
@@ -181,6 +180,10 @@
     color: var(--flow-accent);
     background-color: transparent;
     padding: 0;
+  }
+
+  .docs-entry {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-sky-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 dark:bg-sky-700 dark:hover:bg-sky-800 dark:focus-visible:outline-sky-300;
   }
 
   .docs-home-hero {

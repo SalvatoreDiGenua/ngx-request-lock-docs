@@ -37,6 +37,7 @@ const FOCUSABLE_SELECTOR = [
     TranslocoPipe,
   ],
   host: {
+    '(window:resize)': 'syncDesktopNav()',
     '(document:keydown.escape)': 'closeMobileNav()',
   },
   template: `
@@ -91,14 +92,14 @@ const FOCUSABLE_SELECTOR = [
       [attr.aria-label]="'header.navAriaLabelMobile' | transloco"
       [attr.aria-hidden]="!mobileNavOpen()"
       [attr.inert]="mobileNavOpen() ? null : ''"
-      class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transform border-r border-slate-300 bg-white shadow-xl transition-transform duration-200 ease-out md:hidden dark:border-slate-700 dark:bg-slate-950"
+      class="fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[85vw] transform border-r border-slate-300 bg-white shadow-xl transition-transform duration-200 ease-out md:hidden dark:border-slate-700 dark:bg-slate-950"
       [class.translate-x-0]="mobileNavOpen()"
       [class.-translate-x-full]="!mobileNavOpen()"
       (keydown.tab)="handleTab($event, false)"
       (keydown.shift.tab)="handleTab($event, true)"
     >
       <div
-        class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800"
+        class="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800"
       >
         <span class="text-sm font-semibold text-slate-900 dark:text-slate-50">
           {{ 'header.title' | transloco }}
@@ -123,7 +124,9 @@ const FOCUSABLE_SELECTOR = [
         </button>
       </div>
 
-      <div class="px-4">
+      <div
+        class="min-h-0 overflow-y-auto overscroll-contain px-4 pb-[env(safe-area-inset-bottom)]"
+      >
         <ngx-docs-sidebar
           [ariaLabel]="'header.navAriaLabelMobile' | transloco"
           (navigate)="closeMobileNav()"
@@ -153,21 +156,33 @@ export class DocsShellComponent {
     // Runs after render so `viewChild` refs and DOM classes are up-to-date.
     afterRenderEffect(() => {
       const open = this.mobileNavOpen();
-      const body = this.document.body;
+      const root = this.document.documentElement;
 
       if (open) {
         this.previouslyFocused =
           (this.document.activeElement as HTMLElement | null) ?? null;
-        body.classList.add('overflow-hidden');
+        root.classList.add('overflow-hidden');
         // Move focus into the drawer on the next microtask so the browser
         // has time to apply `inert=null` before we call `.focus()`.
         queueMicrotask(() => this.closeButton().nativeElement.focus());
       } else {
-        body.classList.remove('overflow-hidden');
-        this.previouslyFocused?.focus();
+        root.classList.remove('overflow-hidden');
+        this.previouslyFocused?.focus({ preventScroll: true });
         this.previouslyFocused = null;
       }
     });
+  }
+
+  protected syncDesktopNav(): void {
+    if (
+      this.mobileNavOpen() &&
+      this.mobileNav().nativeElement.offsetWidth === 0
+    ) {
+      this.previouslyFocused =
+        this.document.querySelector('aside a[aria-current]') ??
+        this.document.getElementById('main-content');
+      this.closeMobileNav();
+    }
   }
 
   protected toggleMobileNav(): void {

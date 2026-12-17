@@ -19,6 +19,7 @@ import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { provideClientHydration } from '@angular/platform-browser';
 import { SeoRouterService } from './core/services/seo-router-service';
 import {
+  ViewportScroller,
   LocationStrategy,
   TrailingSlashPathLocationStrategy,
 } from '@angular/common';
@@ -37,6 +38,8 @@ export const appConfig: ApplicationConfig = {
       }),
       withViewTransitions(),
     ),
+    // Match scroll-mt-24 on section headings when the router handles a fragment.
+    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, 96])),
     provideAppInitializer(() => inject(SeoRouterService).init()),
     // Registers HttpClient with the ngx-request-lock functional interceptor.
     // Do NOT add a separate provideHttpClient() call - it would override this.

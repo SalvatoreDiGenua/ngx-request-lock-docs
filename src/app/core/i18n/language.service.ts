@@ -34,7 +34,11 @@ export class LanguageService {
   public set(next: Language): void {
     const path =
       this.router.url.split(/[?#]/, 1)[0].replace(/^\/it(?=\/|$)/, '') || '/';
-    void this.router.navigateByUrl(localizedPath(path, next));
+    const current = this.router.parseUrl(this.router.url);
+    const target = this.router.parseUrl(localizedPath(path, next));
+    target.fragment = current.fragment;
+    target.queryParams = current.queryParams;
+    void this.router.navigateByUrl(target);
   }
 
   public toggle(): void {

@@ -12,6 +12,7 @@
     "directiveUsage": "Button examples",
     "flowLock": "Chained HTTP requests",
     "sectionGuide": "Guide",
+    "api": "API index",
     "sectionUsage": "Usage"
   },
   "groupDemo": {
@@ -84,7 +85,9 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyAriaLabel": "Copy code to clipboard",
-    "copyFailed": "Copy unavailable",
+    "copyFailed": "Automatic copy is unavailable. Select the code and use your device’s Copy command.",
+    "selectCode": "Select all code",
+    "sourceCode": "Source code",
     "showFullCode": "Show full example",
     "collapseCode": "Collapse example",
     "placeholder": "Content coming soon"
@@ -96,6 +99,12 @@
     "warning": "Warning"
   },
   "home": {
+    "api": {
+      "setup": "Setup",
+      "controls": "Buttons and forms",
+      "state": "Request state",
+      "flows": "Related requests"
+    },
     "badge": "Zoneless & Signals",
     "cards": {
       "problem": {
@@ -121,7 +130,7 @@
     },
     "hero": {
       "exampleTitle": "Disable Save during a POST",
-      "exampleLink": "Try the Angular button examples",
+      "exampleLink": "Try clicking Save twice",
       "intro": "ngx-request-lock is an Angular library that disables a button as soon as you click it. Pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code> to link the button to an HTTP request. By default, the lock clears when the request ends or after 10 seconds, whichever comes first.",
       "title": "Disable buttons during HTTP requests"
     },
@@ -301,6 +310,7 @@
   "directiveUsage": {
     "heading": "Disable an Angular button on click",
     "intro": "Add <code class=\"font-mono text-sm\">ngxRequestLock</code> to the button and pass <code class=\"font-mono text-sm\">event.context</code> to <code class=\"font-mono text-sm\">HttpClient</code>. This links the click to one HTTP request. The button unlocks when the call ends or after the <a class=\"underline underline-offset-2\" href=\"/installation/#safety-timeouts\">default 10-second safety timeout</a>. Try the demos below or <a class=\"underline underline-offset-2\" href=\"/flow-lock/\">coordinate several buttons</a>. You can also <a class=\"underline\" href=\"/directive-usage/#read\">read signals</a> or <a class=\"underline\" href=\"/directive-usage/#group\">lock a fieldset</a>.",
+    "saveTry": "Click Save twice in quick succession. While the request is pending, the button stays disabled and the second click cannot start another save.",
     "nativeClick": {
       "title": "Pass the context through $event",
       "text": "Place <code class=\"font-mono text-sm\">(click)</code> and <code class=\"font-mono text-sm\">ngxRequestLock</code> on the same element. The directive adds the request ID and a ready-to-use <code class=\"font-mono text-sm\">HttpContext</code> to the click event.",

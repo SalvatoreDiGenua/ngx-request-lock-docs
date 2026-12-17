@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T13:01:57.687Z",
+  "title": "Design System: ngx-request-lock",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "displayName": "Page",
+        "role": "neutral",
+        "canonical": "#f9fbfd",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "slate-900": {
+        "displayName": "Slate Ink",
+        "role": "neutral",
+        "canonical": "oklch(20.8% 0.042 265.755)",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "slate-950": {
+        "displayName": "Dark page",
+        "role": "neutral",
+        "canonical": "oklch(12.9% 0.042 264.695)",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "slate-100": {
+        "displayName": "Inverse ink",
+        "role": "neutral",
+        "canonical": "oklch(96.8% 0.007 247.896)",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "white": {
+        "displayName": "White",
+        "role": "neutral",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "code-canvas": {
+        "displayName": "Midnight",
+        "role": "neutral",
+        "canonical": "#0b1322",
+        "tonalRamp": [
+          "oklch(12.9% 0.042 264.695)",
+          "oklch(20.8% 0.042 265.755)",
+          "oklch(27.9% 0.041 260.031)",
+          "oklch(37.2% 0.044 257.287)",
+          "oklch(55.4% 0.046 257.417)",
+          "oklch(70.4% 0.04 256.788)",
+          "oklch(92.9% 0.013 255.508)",
+          "oklch(96.8% 0.007 247.896)"
+        ]
+      },
+      "sky-800": {
+        "displayName": "Sky Blue",
+        "role": "primary",
+        "canonical": "oklch(44.3% 0.11 240.79)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      },
+      "sky-900": {
+        "displayName": "Sky Blue hover",
+        "role": "primary",
+        "canonical": "oklch(39.1% 0.09 240.876)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      },
+      "sky-700": {
+        "displayName": "Demo blue",
+        "role": "primary",
+        "canonical": "oklch(50% 0.134 242.749)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      },
+      "sky-100": {
+        "displayName": "Selection",
+        "role": "primary",
+        "canonical": "oklch(95.1% 0.026 236.824)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      },
+      "sky-950": {
+        "displayName": "Selection ink",
+        "role": "primary",
+        "canonical": "oklch(29.3% 0.066 243.157)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      },
+      "rose-700": {
+        "displayName": "Destructive action",
+        "role": "secondary",
+        "canonical": "oklch(51.4% 0.222 16.935)",
+        "tonalRamp": [
+          "oklch(27.1% 0.105 12.094)",
+          "oklch(41% 0.159 10.272)",
+          "oklch(45.5% 0.188 13.697)",
+          "oklch(51.4% 0.222 16.935)",
+          "oklch(64.5% 0.246 16.439)",
+          "oklch(71.2% 0.194 13.428)",
+          "oklch(89.2% 0.058 10.001)",
+          "oklch(94.1% 0.03 12.58)"
+        ]
+      },
+      "rose-800": {
+        "displayName": "Destructive hover",
+        "role": "secondary",
+        "canonical": "oklch(45.5% 0.188 13.697)",
+        "tonalRamp": [
+          "oklch(27.1% 0.105 12.094)",
+          "oklch(41% 0.159 10.272)",
+          "oklch(45.5% 0.188 13.697)",
+          "oklch(51.4% 0.222 16.935)",
+          "oklch(64.5% 0.246 16.439)",
+          "oklch(71.2% 0.194 13.428)",
+          "oklch(89.2% 0.058 10.001)",
+          "oklch(94.1% 0.03 12.58)"
+        ]
+      },
+      "emerald-100": {
+        "displayName": "Success surface",
+        "role": "secondary",
+        "canonical": "oklch(95% 0.052 163.051)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(95% 0.052 163.051)"
+        ]
+      },
+      "emerald-800": {
+        "displayName": "Success text",
+        "role": "secondary",
+        "canonical": "oklch(43.2% 0.095 166.913)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(95% 0.052 163.051)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home from 40rem"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Guide or compact home title"
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Second-level section"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Guide introduction"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Action"
+      },
+      "status": {
+        "displayName": "Status",
+        "purpose": "Demo result"
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Highlighted code"
+      }
+    },
+    "shadows": [
+      {
+        "name": "2xs",
+        "value": "0 1px rgb(0 0 0 / 0.05)",
+        "purpose": "Demo status"
+      },
+      {
+        "name": "sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Demo controls"
+      },
+      {
+        "name": "lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Focused skip link"
+      },
+      {
+        "name": "xl",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Mobile drawer"
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition",
+        "value": "150ms",
+        "purpose": "Color changes"
+      },
+      {
+        "name": "standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default transitions"
+      },
+      {
+        "name": "drawer",
+        "value": "200ms",
+        "purpose": "Mobile navigation"
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Drawer transform"
+      },
+      {
+        "name": "reduced",
+        "value": "0.01ms",
+        "purpose": "Reduced motion"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "brand-icon",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "index-max",
+        "value": "720px"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "diagram-container",
+        "value": "42rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Get started",
+      "kind": "button",
+      "refersTo": "button-home",
+      "description": "Primary guide link.",
+      "html": "<button type=\"button\" class=\"ds-button-home\">Get started</button>",
+      "css": ".ds-button-home{font:600 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;gap:.5rem;box-sizing:border-box;cursor:pointer;background:oklch(44.3% 0.11 240.79);color:#fff;padding:.625rem 1.25rem;border-radius:.5rem;border:0;min-height:2.75rem;transition:background-color 150ms cubic-bezier(.4,0,.2,1),color 150ms cubic-bezier(.4,0,.2,1);}.ds-button-home:hover,.ds-button-home:active{background:oklch(39.1% 0.09 240.876)}.ds-button-home:focus-visible{outline:2px solid oklch(44.3% 0.11 240.79);outline-offset:2px}"
+    },
+    {
+      "name": "Save",
+      "kind": "button",
+      "refersTo": "button-save",
+      "description": "Start a demo request.",
+      "html": "<button type=\"button\" class=\"ds-button-save\">Save</button>",
+      "css": ".ds-button-save{font:600 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;gap:.5rem;box-sizing:border-box;cursor:pointer;background:oklch(50% 0.134 242.749);color:#fff;padding:.5rem 1rem;border-radius:.375rem;border:0;box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);}.ds-button-save:hover,.ds-button-save:active{background:oklch(44.3% 0.11 240.79)}.ds-button-save:focus-visible{outline:2px solid oklch(68.5% 0.169 237.323);outline-offset:2px}.ds-button-save:disabled{opacity:.6;cursor:not-allowed}"
+    },
+    {
+      "name": "Delete",
+      "kind": "button",
+      "refersTo": "button-delete",
+      "description": "Destructive demo action.",
+      "html": "<button type=\"button\" class=\"ds-button-delete\">Delete</button>",
+      "css": ".ds-button-delete{font:600 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;gap:.5rem;box-sizing:border-box;cursor:pointer;background:oklch(51.4% 0.222 16.935);color:#fff;padding:.5rem 1rem;border-radius:.375rem;border:0;box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);}.ds-button-delete:hover,.ds-button-delete:active{background:oklch(45.5% 0.188 13.697)}.ds-button-delete:focus-visible{outline:2px solid oklch(64.5% 0.246 16.439);outline-offset:2px}.ds-button-delete:disabled{opacity:.6;cursor:not-allowed}"
+    },
+    {
+      "name": "Finish",
+      "kind": "button",
+      "refersTo": "button-finish",
+      "description": "Secondary demo action.",
+      "html": "<button type=\"button\" class=\"ds-button-finish\">Finish</button>",
+      "css": ".ds-button-finish{font:600 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;gap:.5rem;box-sizing:border-box;cursor:pointer;background:#fff;color:oklch(27.9% 0.041 260.031);padding:.5rem 1rem;border-radius:.375rem;border:1px solid oklch(86.9% 0.022 252.894);box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);}.ds-button-finish:hover,.ds-button-finish:active{background:oklch(96.8% 0.007 247.896)}.ds-button-finish:focus-visible{outline:2px solid oklch(55.4% 0.046 257.417);outline-offset:2px}.ds-button-finish:disabled{opacity:.6;cursor:not-allowed}"
+    },
+    {
+      "name": "Demo input",
+      "kind": "input",
+      "refersTo": "demo-input",
+      "description": "Editable demo field.",
+      "html": "<input class=\"ds-input\" aria-label=\"Email\" type=\"email\" placeholder=\"Email\">",
+      "css": ".ds-input{font:400 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif;border:1px solid oklch(86.9% 0.022 252.894);border-radius:.375rem;padding:.5rem .75rem;color:oklch(20.8% 0.042 265.755);background:white;max-width:100%;box-sizing:border-box;box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);}.ds-input:hover,.ds-input:active{cursor:text}.ds-input:focus,.ds-input:focus-visible{border-color:oklch(68.5% 0.169 237.323);outline:2px solid oklch(68.5% 0.169 237.323)}"
+    },
+    {
+      "name": "Current topic",
+      "kind": "nav",
+      "refersTo": "current-topic",
+      "description": "Selected sidebar entry.",
+      "html": "<nav aria-label=\"Guides\"><a href=\"#installation\" class=\"ds-topic\" aria-current=\"page\">Installation</a></nav>",
+      "css": ".ds-topic{display:block;font:600 .875rem/1.375 'Segoe UI', system-ui, -apple-system, sans-serif;text-decoration:none;padding:.5rem .75rem;border-radius:.5rem;background:oklch(95.1% 0.026 236.824);color:oklch(29.3% 0.066 243.157);transition:background-color 150ms cubic-bezier(.4,0,.2,1),color 150ms cubic-bezier(.4,0,.2,1);}.ds-topic:hover,.ds-topic:active{background:white;color:oklch(12.9% 0.042 264.695)}.ds-topic:focus-visible{outline:2px solid oklch(50% 0.134 242.749);outline-offset:2px}"
+    },
+    {
+      "name": "Success",
+      "kind": "chip",
+      "refersTo": "status-ok",
+      "description": "Announce a completed save.",
+      "html": "<span class=\"ds-ok\" role=\"status\">Saved</span>",
+      "css": ".ds-ok{display:inline-flex;align-items:center;gap:.375rem;font:600 .75rem/1rem 'Segoe UI', system-ui, -apple-system, sans-serif;padding:.25rem .75rem;border-radius:9999px;background:oklch(95% 0.052 163.051);color:oklch(43.2% 0.095 166.913);box-shadow:0 1px rgb(0 0 0 / 0.05)}.ds-ok:before{content:\"\";width:.375rem;height:.375rem;border-radius:50%;background:oklch(59.6% 0.145 163.225)}"
+    },
+    {
+      "name": "Guide link",
+      "kind": "card",
+      "refersTo": "guide-link",
+      "description": "Home index entry.",
+      "html": "<a class=\"ds-guide\" href=\"#flow-lock\">Shared flows<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h12m-5-5 5 5-5 5\" fill=\"none\" stroke=\"currentColor\"/></svg><span class=\"ds-desc\">Coordinate related requests.</span></a>",
+      "css": ".ds-guide{display:block;font:600 1rem/1.5 'Segoe UI', system-ui, -apple-system, sans-serif;padding:1rem;text-decoration:none;color:oklch(20.8% 0.042 265.755);border-radius:.5rem;transition:background-color 150ms cubic-bezier(.4,0,.2,1),color 150ms cubic-bezier(.4,0,.2,1);}.ds-guide svg{float:right}.ds-desc{display:block;margin-top:.5rem;font:400 .875rem/1.625 'Segoe UI', system-ui, -apple-system, sans-serif;color:oklch(37.2% 0.044 257.287)}.ds-guide:hover,.ds-guide:active{background:oklch(96.8% 0.007 247.896);color:oklch(44.3% 0.11 240.79)}.ds-guide:focus-visible{outline:2px solid oklch(50% 0.134 242.749);outline-offset:2px}"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Numbered source with a copy control.",
+      "html": "<div class=\"ds-block\"><div class=\"ds-bar\">TypeScript<button class=\"ds-copy\" type=\"button\">Copy</button></div><pre class=\"ds-pre\" tabindex=\"0\" aria-label=\"TypeScript\"><span class=\"ds-line\">const lock = injectRequestLock(\"save\")</span></pre></div>",
+      "css": ".ds-block{border-radius:.75rem;overflow:hidden;background:var(--color-code-canvas,#0b1322);color:oklch(96.8% 0.007 247.896);font:500 .875rem/1.25rem 'Segoe UI', system-ui, -apple-system, sans-serif}.ds-bar{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:oklch(27.9% 0.041 260.031)}.ds-copy{border:none;background:transparent;color:inherit;font:inherit;border-radius:.375rem;padding:.25rem .625rem;cursor:pointer;transition:background-color 150ms cubic-bezier(.4,0,.2,1),color 150ms cubic-bezier(.4,0,.2,1);}.ds-copy:hover,.ds-copy:active{background:oklch(37.2% 0.044 257.287)}.ds-copy:focus-visible{outline:2px solid oklch(82.8% 0.111 230.318);outline-offset:2px}.ds-pre{margin:0;padding:1.25rem 1.5rem;overflow:auto;font:.875rem/1.625 'Cascadia Code', 'SFMono-Regular', Consolas, monospace}.ds-line:before{content:\"1\";padding-right:.5rem;color:var(--color-code-line-number,#94a3b8)}.ds-line:hover{background:var(--color-code-line-hover,#16243b)}.ds-pre:focus-visible{outline:2px solid oklch(82.8% 0.111 230.318);outline-offset:-2px}"
+    },
+    {
+      "name": "Flow scenario",
+      "kind": "custom",
+      "refersTo": "flow-scenario",
+      "description": "Choose a request scenario in the diagram.",
+      "html": "<div class=\"ds-flow\"><label><input type=\"radio\" name=\"flow\" checked><span>Single</span></label><label><input type=\"radio\" name=\"flow\"><span>Shared</span></label></div>",
+      "css": ".ds-flow{display:flex;gap:1.25rem;font:600 .9375rem/1.6 'Segoe UI', system-ui, -apple-system, sans-serif}.ds-flow input{position:absolute;clip-path:inset(50%)}.ds-flow span{display:grid;place-items:center;box-sizing:border-box;min-height:2.75rem;padding:0 .25rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--color-fg-subtle,#475569)}.ds-flow label:hover span,.ds-flow label:active span,.ds-flow input:checked+span{color:var(--color-brand-active,#075985)}.ds-flow input:checked+span{border-color:currentColor}.ds-flow input:focus-visible+span{outline:2px solid var(--color-brand-active,#075985);outline-offset:3px;border-radius:.25rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Developer’s Handbook",
+    "overview": "A reader can keep a guide beside an editor and move between a paragraph, a line of code and the resulting button state. Give code and diagrams the strongest contrast. Keep navigation quiet enough for a reader to return to the same line after a glance away.\n\nUse near-flat surfaces, compact controls and small changes of tone. A number, a label or a highlighted line should explain what changed. Avoid promotional effects that compete with the example.",
+    "keyCharacteristics": [
+      "Short reading measures and wider examples",
+      "Dark code in both themes",
+      "Compact controls with visible keyboard focus"
+    ],
+    "rules": [
+      {
+        "name": "The Code Canvas Rule",
+        "body": "Switch the page theme and check that the source canvas stays Midnight while inline code follows the surrounding prose.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep explanatory paragraphs within 72ch and let source scroll inside its own frame.",
+      "Do retain text for every result and a visible 2px keyboard focus indicator."
+    ],
+    "donts": [
+      "Don't use the drawer’s xl shadow on guide links or callouts.",
+      "Don't replace the 42rem diagram container query with a viewport breakpoint.",
+      "Don't add promotional effects around the primary example."
+    ]
+  }
+}
